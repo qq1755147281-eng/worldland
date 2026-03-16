@@ -1,0 +1,2991 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>手机应用界面</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 活动详情对话框 -->
+    </head><body class="gradient-bg min-h-screen flex flex-col"><div id="activity-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg w-11/12 max-w-md p-4">
+            <div class="flex justify-between items-center mb-3">
+                <h3 id="modal-title" class="text-white text-lg font-bold"></h3>
+                <button id="close-modal" class="text-white/70 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-2 text-white/90">
+                <p><span class="text-white/70">时间：</span><span id="modal-date"></span></p>
+                <p><span class="text-white/70">地点：</span><span id="modal-location"></span></p>
+                <p><span class="text-white/70">联系人：</span><span id="modal-contact"></span></p>
+                <p><span class="text-white/70">规模：</span><span id="modal-size"></span></p>
+                <p><span class="text-white/70">费用：</span><span id="modal-fee"></span></p>
+                <p><span class="text-white/70">状态：</span><span id="modal-status"></span></p>
+                <p><span class="text-white/70">省份：</span><span id="modal-province"></span></p>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button id="join-activity" class="bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm">
+                    我要参加
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 直播详情对话框 -->
+    <div id="live-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg w-11/12 max-w-md p-4">
+            <div class="flex justify-between items-center mb-3">
+                <h3 id="live-modal-title" class="text-white text-lg font-bold"></h3>
+                <button id="close-live-modal" class="text-white/70 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col items-center mb-4">
+                <div id="live-modal-avatar" class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-white font-bold text-2xl mb-3">
+                    <i class="fa fa-user"></i>
+                </div>
+                <p id="live-modal-nickname" class="text-white text-lg font-medium"></p>
+                <div id="live-modal-platform" class="mt-2 px-3 py-1 rounded-full text-sm"></div>
+                <div id="live-modal-rating" class="flex mt-2">
+                    <!-- 星级评分将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            <div class="space-y-2 text-white/90">
+                <p><span class="text-white/70">直播内容：</span><span id="live-modal-content">交易所派币价值</span></p>
+                <p><span class="text-white/70">性别：</span><span id="live-modal-gender"></span></p>
+                <p><span class="text-white/70">状态：</span><span id="live-modal-status"></span></p>
+                <p><span class="text-white/70">平台ID：</span><span id="live-modal-id" class="font-mono"></span></p>
+            </div>
+            <!-- 互动区域 -->
+            <div class="mt-4 space-y-3">
+                <div class="flex space-x-2">
+                    <button id="like-btn" class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary py-2 px-4 rounded-lg text-sm flex items-center justify-center">
+                        <i class="fa fa-heart-o mr-2"></i>
+                        <span>点赞</span>
+                        <span id="like-count" class="ml-1">0</span>
+                    </button>
+                    <button id="comment-btn" class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary py-2 px-4 rounded-lg text-sm flex items-center justify-center">
+                        <i class="fa fa-comment-o mr-2"></i>
+                        <span>评论</span>
+                    </button>
+                    <button id="share-btn" class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary py-2 px-4 rounded-lg text-sm flex items-center justify-center">
+                        <i class="fa fa-share-alt mr-2"></i>
+                        <span>分享</span>
+                    </button>
+                </div>
+                
+                <!-- 评论输入框 -->
+                <div id="comment-section" class="hidden">
+                    <div class="relative">
+                        <input type="text" id="comment-input" placeholder="输入评论..." class="w-full bg-black/30 text-white text-sm rounded-lg py-2 px-4 pr-10">
+                        <button id="send-comment" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-primary">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div id="comments-list" class="mt-2 max-h-32 overflow-y-auto">
+                        <!-- 评论列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <button id="copy-id-btn" class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm">
+                        复制平台ID
+                    </button>
+                    <button id="open-live-btn" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg text-sm">
+                        进入直播间
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 节点详情对话框 -->
+    <div id="node-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg w-11/12 max-w-md p-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h3 id="node-modal-title" class="text-white text-lg font-bold"></h3>
+                <button id="close-node-modal" class="text-white/70 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col items-center mb-4">
+                <div id="node-modal-avatar" class="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-teal-600 flex items-center justify-center text-white font-bold text-3xl mb-3">
+                    节
+                </div>
+                <div id="node-modal-rating" class="flex mb-2">
+                    <!-- 星级评分将通过JavaScript动态生成 -->
+                </div>
+                <div id="node-modal-type" class="bg-primary/20 text-primary text-sm px-3 py-1 rounded-full">
+                    个人节点
+                </div>
+            </div>
+            <div class="space-y-3 text-white/90">
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">状态</p>
+                        <p id="node-modal-status" class="text-green-400 text-sm font-medium">运行中</p>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">运行时间</p>
+                        <p id="node-modal-uptime" class="text-white text-sm font-medium"></p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">节点费用</p>
+                        <p id="node-modal-cost" class="text-white text-sm font-medium"></p>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">日产量预估</p>
+                        <p id="node-modal-reward" class="text-white text-sm font-medium"></p>
+                    </div>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">节点位置</p>
+                    <p id="node-modal-location" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">服务人数</p>
+                    <p id="node-modal-service-count" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">服务时间</p>
+                    <p id="node-modal-service-time" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">口碑评价</p>
+                    <p id="node-modal-reputation" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">联系人</p>
+                    <p id="node-modal-contact" class="text-white text-sm"></p>
+                </div>
+
+                <div class="bg-black/30 p-3 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">节点描述</p>
+                    <p id="node-modal-description" class="text-white text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">节点统计</p>
+                    <div class="grid grid-cols-2 gap-2 mt-1">
+                        <div>
+                            <p class="text-white/70 text-xs">当地节点</p>
+                            <p id="node-modal-local" class="text-white text-sm font-medium">12</p>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-xs">外省节点</p>
+                            <p id="node-modal-foreign" class="text-white text-sm font-medium">8</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 space-y-2">
+                <button id="call-node-btn" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg text-sm">
+                    <i class="fa fa-phone mr-2"></i>联系负责人
+                </button>
+                <button id="visit-node-btn" class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm">
+                    <i class="fa fa-info-circle mr-2"></i>查看详情
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#1F2937',
+                        dark: '#000000',
+                        light: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .gradient-bg {
+                background: linear-gradient(180deg, #8B5CF6 0%, #000000 100%);
+            }
+            .nav-button {
+                @apply flex flex-col items-center justify-center text-white p-2 transition-all duration-300;
+            }
+            .nav-button.active {
+                @apply text-primary border-b-2 border-primary scale-105;
+            }
+            .nav-button i {
+                @apply text-lg mb-1;
+            }
+            .nav-button span {
+                @apply text-xs;
+            }
+            .content-container {
+                height: calc(100vh - 60px); /* 减去导航栏高度 */
+            }
+            @keyframes scroll {
+                0% { transform: translateX(100%); }
+                100% { transform: translateX(-100%); }
+            }
+            .animation-scroll {
+                animation: scroll 15s linear infinite;
+            }
+            .function-btn {
+                transition: all 0.3s ease;
+            }
+            .function-btn.active {
+                background-color: rgba(139, 92, 246, 0.3);
+                transform: scale(1.05);
+            }
+            .content-section {
+                transition: opacity 0.3s ease;
+            }
+            .particle {
+                position: absolute;
+                width: 2px;
+                height: 2px;
+                background-color: #8B5CF6;
+                border-radius: 50%;
+                opacity: 0.8;
+            }
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.5; }
+            }
+            .animate-pulse-slow {
+                animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .like-animation {
+                animation: like-pulse 0.5s ease-in-out;
+            }
+            @keyframes like-pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.2); }
+                100% { transform: scale(1); }
+            }
+        }
+    </style>
+
+
+
+
+    <!-- 主内容区域 -->
+    <main class="flex-1 px-4 py-4 content-container">
+        <!-- 3D数据地球动画和数据显示 -->
+        <div class="w-full rounded-lg overflow-hidden mb-3 shadow-lg bg-black/50 flex items-center h-36 relative">
+            <!-- 数据显示区域 -->
+            <div class="absolute left-4 top-0 bottom-0 flex flex-col justify-center space-y-2 z-10">
+                <div class="flex items-center">
+                    <div class="w-2 h-2 rounded-full bg-yellow-400 mr-2 animate-pulse"></div>
+                    <span class="text-white text-xs">派友: 8700万</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-2 h-2 rounded-full bg-yellow-400 mr-2 animate-pulse"></div>
+                    <span class="text-white text-xs">生态: 128</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></div>
+                    <span class="text-white text-xs">节点: 54万</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></div>
+                    <span class="text-white text-xs">社区: 50万+</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-2 h-2 rounded-full bg-red-400 mr-2 animate-pulse"></div>
+                    <span class="text-white text-xs">直播: 235位</span>
+                </div>
+            </div>
+            
+            <!-- 地球容器 -->
+            <div class="flex-1 flex justify-center">
+                <div id="earth-container" class="w-32 h-32 relative">
+                    <!-- 地球将通过JavaScript生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 公告栏 -->
+        <div class="bg-black text-white py-3 px-0 rounded-lg mb-3 flex items-center w-full overflow-hidden mx-0">
+            <i class="fa fa-bullhorn mx-3 text-primary flex-shrink-0"></i>
+            <div class="flex-shrink-0 mr-2">
+                <p class="text-sm font-medium">最新公告：所有派先锋参与此生态治理，社区</p>
+            </div>
+            <div class="flex-1 overflow-hidden relative">
+                <div class="whitespace-nowrap absolute animation-scroll">
+                    <p class="text-sm">生态在中华区开始大面积的招募，所有的先锋参与治理</p>
+                </div>
+            </div>
+            <i class="fa fa-angle-right text-primary mx-3 flex-shrink-0"></i>
+        </div>
+
+        <!-- 功能按钮区域 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 mb-4">
+            <div class="grid grid-cols-5 gap-2">
+                <button class="function-btn active py-2 px-1 rounded-lg bg-primary/20 text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('activity')">
+                    <i class="fa fa-calendar mb-1"></i>
+                    <span>活动</span>
+                </button>
+                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('community')">
+                    <i class="fa fa-users mb-1"></i>
+                    <span>社区</span>
+                </button>
+                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('live')">
+                    <i class="fa fa-video-camera mb-1"></i>
+                    <span>直播</span>
+                </button>
+                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('node')">
+                    <i class="fa fa-server mb-1"></i>
+                    <span>节点</span>
+                </button>
+                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('ecosystem')">
+                    <i class="fa fa-leaf mb-1"></i>
+                    <span>生态</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 动态内容区域 -->
+        <div id="dynamic-content" class="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+            <!-- 活动内容 -->
+            <div id="activity-content" class="content-section">
+                <h3 class="text-white text-base font-bold mb-2">最新活动</h3>
+                <div class="space-y-3">
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center justify-between activity-item" data-activity="{&quot;name&quot;:&quot;北京派友社区线下聚会&quot;,&quot;date&quot;:&quot;2023-07-15 20:00&quot;,&quot;location&quot;:&quot;北京市朝阳区建国路88号&quot;,&quot;contact&quot;:&quot;张负责人 13800138000&quot;,&quot;size&quot;:&quot;50人&quot;,&quot;fee&quot;:&quot;免费&quot;,&quot;status&quot;:&quot;进行中&quot;,&quot;province&quot;:&quot;北京&quot;}">
+                        <div class="flex-1">
+                            <p class="text-white text-sm font-medium">北京派友社区线下聚会</p>
+                            <p class="text-white/70 text-xs">2026-07-15 20:00</p>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1"></span>
+                            <span class="text-xs text-green-400">进行中</span>
+                        </div>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center justify-between activity-item" data-activity="{&quot;name&quot;:&quot;广东泰山会PI生态研讨会&quot;,&quot;date&quot;:&quot;2023-07-20 14:00&quot;,&quot;location&quot;:&quot;广州市天河区珠江新城&quot;,&quot;contact&quot;:&quot;李负责人 13900139000&quot;,&quot;size&quot;:&quot;30人&quot;,&quot;fee&quot;:&quot;收费 199元/人&quot;,&quot;status&quot;:&quot;非免费&quot;,&quot;province&quot;:&quot;广东&quot;}">
+                        <div class="flex-1">
+                            <p class="text-white text-sm font-medium">广东泰山会PI生态研讨会</p>
+                            <p class="text-white/70 text-xs">2026-07-20 14:00</p>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="inline-block w-2 h-2 rounded-full bg-red-400 mr-1"></span>
+                            <span class="text-xs text-red-400">非免费</span>
+                        </div>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center justify-between activity-item" data-activity="{&quot;name&quot;:&quot;山东太极队PI应用体验会&quot;,&quot;date&quot;:&quot;2023-07-25 10:00&quot;,&quot;location&quot;:&quot;济南市历下区泉城广场&quot;,&quot;contact&quot;:&quot;王负责人 13700137000&quot;,&quot;size&quot;:&quot;20人&quot;,&quot;fee&quot;:&quot;免费&quot;,&quot;status&quot;:&quot;进行中&quot;,&quot;province&quot;:&quot;山东&quot;}">
+                        <div class="flex-1">
+                            <p class="text-white text-sm font-medium">山东太极队PI应用体验会</p>
+                            <p class="text-white/70 text-xs">2026-07-25 10:00</p>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1"></span>
+                            <span class="text-xs text-green-400">进行中</span>
+                        </div>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center justify-between activity-item" data-activity="{&quot;name&quot;:&quot;上海PI开发者沙龙&quot;,&quot;date&quot;:&quot;2023-08-01 18:30&quot;,&quot;location&quot;:&quot;上海市浦东新区张江高科技园区&quot;,&quot;contact&quot;:&quot;陈负责人 13600136000&quot;,&quot;size&quot;:&quot;40人&quot;,&quot;fee&quot;:&quot;免费&quot;,&quot;status&quot;:&quot;进行中&quot;,&quot;province&quot;:&quot;上海&quot;}">
+                        <div class="flex-1">
+                            <p class="text-white text-sm font-medium">上海PI开发者沙龙</p>
+                            <p class="text-white/70 text-xs">2026-08-01 18:30</p>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1"></span>
+                            <span class="text-xs text-green-400">进行中</span>
+                        </div>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center justify-between activity-item" data-activity="{&quot;name&quot;:&quot;深圳PI节点部署培训&quot;,&quot;date&quot;:&quot;2023-08-05 15:00&quot;,&quot;location&quot;:&quot;深圳市南山区科技园&quot;,&quot;contact&quot;:&quot;刘负责人 13500135000&quot;,&quot;size&quot;:&quot;25人&quot;,&quot;fee&quot;:&quot;收费 299元/人&quot;,&quot;status&quot;:&quot;非免费&quot;,&quot;province&quot;:&quot;广东&quot;}">
+                        <div class="flex-1">
+                            <p class="text-white text-sm font-medium">深圳PI节点部署培训</p>
+                            <p class="text-white/70 text-xs">2026-08-05 15:00</p>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="inline-block w-2 h-2 rounded-full bg-red-400 mr-1"></span>
+                            <span class="text-xs text-red-400">非免费</span>
+                        </div>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center justify-between activity-item" data-activity="{&quot;name&quot;:&quot;成都PI生态应用展示会&quot;,&quot;date&quot;:&quot;2023-08-10 14:00&quot;,&quot;location&quot;:&quot;成都市高新区天府软件园&quot;,&quot;contact&quot;:&quot;赵负责人 13400134000&quot;,&quot;size&quot;:&quot;60人&quot;,&quot;fee&quot;:&quot;免费&quot;,&quot;status&quot;:&quot;进行中&quot;,&quot;province&quot;:&quot;四川&quot;}">
+                        <div class="flex-1">
+                            <p class="text-white text-sm font-medium">成都PI生态应用展示会</p>
+                            <p class="text-white/70 text-xs">2026-08-10 14:00</p>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1"></span>
+                            <span class="text-xs text-green-400">进行中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 其他内容区域默认隐藏 -->
+            <div id="community-content" class="content-section hidden">
+                <h3 class="text-white text-base font-bold mb-2">社区联盟</h3>
+                <div class="space-y-3">
+                    <div class="bg-black/30 p-3 rounded-lg flex items-start community-item" data-community="{&quot;name&quot;:&quot;北京派友社区&quot;,&quot;avatar&quot;:&quot;北&quot;,&quot;rating&quot;:7,&quot;content&quot;:&quot;节点部署、社区直播、生态应用&quot;,&quot;contact&quot;:&quot;张会长 13800138000&quot;,&quot;address&quot;:&quot;北京市朝阳区建国路88号&quot;,&quot;province&quot;:&quot;北京&quot;}">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-white font-bold text-lg mr-3 flex-shrink-0">
+                            北
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <p class="text-white text-sm font-medium">北京派友社区</p>
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs"></i>
+                                </div>
+                            </div>
+                            <p class="text-white/70 text-xs mb-1">运营内容：节点部署、社区直播、生态应用</p>
+                            <p class="text-white/70 text-xs mb-1">负责人：张会长 13800138000</p>
+                            <p class="text-white/70 text-xs">地址：北京市朝阳区建国路88号</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex items-start community-item" data-community="{&quot;name&quot;:&quot;广东派友俱乐部&quot;,&quot;avatar&quot;:&quot;广&quot;,&quot;rating&quot;:1,&quot;content&quot;:&quot;社区推广、生态教育&quot;,&quot;contact&quot;:&quot;李会长 13900139000&quot;,&quot;address&quot;:&quot;广州市天河区珠江新城&quot;,&quot;province&quot;:&quot;广东&quot;}">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-teal-600 flex items-center justify-center text-white font-bold text-lg mr-3 flex-shrink-0">
+                            广
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <p class="text-white text-sm font-medium">广东派友俱乐部</p>
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                                </div>
+                            </div>
+                            <p class="text-white/70 text-xs mb-1">运营内容：社区推广、生态教育</p>
+                            <p class="text-white/70 text-xs mb-1">负责人：李会长 13900139000</p>
+                            <p class="text-white/70 text-xs">地址：广州市天河区珠江新城</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex items-start community-item" data-community="{&quot;name&quot;:&quot;山东太极队&quot;,&quot;avatar&quot;:&quot;山&quot;,&quot;rating&quot;:3,&quot;content&quot;:&quot;节点维护、技术研讨、太极健身&quot;,&quot;contact&quot;:&quot;王会长 13700137000&quot;,&quot;address&quot;:&quot;济南市历下区泉城广场&quot;,&quot;province&quot;:&quot;山东&quot;}">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-400 to-orange-600 flex items-center justify-center text-white font-bold text-lg mr-3 flex-shrink-0">
+                            山
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <p class="text-white text-sm font-medium">山东太极派商会队</p>
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                                </div>
+                            </div>
+                            <p class="text-white/70 text-xs mb-1">运营内容：节点维护、技术研讨、太极健身</p>
+                            <p class="text-white/70 text-xs mb-1">负责人：王会长 13700137000</p>
+                            <p class="text-white/70 text-xs">地址：济南市历下区泉城广场</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex items-start community-item" data-community="{&quot;name&quot;:&quot;上海派友联盟&quot;,&quot;avatar&quot;:&quot;上&quot;,&quot;rating&quot;:5,&quot;content&quot;:&quot;开发者沙龙、生态投资、社区建设&quot;,&quot;contact&quot;:&quot;陈会长 13500135000&quot;,&quot;address&quot;:&quot;上海市浦东新区张江高科技园区&quot;,&quot;province&quot;:&quot;上海&quot;}">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-white font-bold text-lg mr-3 flex-shrink-0">
+                            上
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <p class="text-white text-sm font-medium">上海派友联盟</p>
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                                </div>
+                            </div>
+                            <p class="text-white/70 text-xs mb-1">运营内容：开发者沙龙、生态投资、社区建设</p>
+                            <p class="text-white/70 text-xs mb-1">负责人：陈会长 13500135000</p>
+                            <p class="text-white/70 text-xs">地址：上海市浦东新区张江高科技园区</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex items-start community-item" data-community="{&quot;name&quot;:&quot;山西泰山会&quot;,&quot;avatar&quot;:&quot;晋&quot;,&quot;rating&quot;:4,&quot;content&quot;:&quot;节点教育、社区直播、生态应用&quot;,&quot;contact&quot;:&quot;赵会长 13400134000&quot;,&quot;address&quot;:&quot;太原市迎泽区迎泽大街100号&quot;,&quot;province&quot;:&quot;山西&quot;}">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg mr-3 flex-shrink-0">
+                            晋
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <p class="text-white text-sm font-medium">山西泰山会</p>
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                    <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                                </div>
+                            </div>
+                            <p class="text-white/70 text-xs mb-1">运营内容：节点教育、社区直播、生态应用</p>
+                            <p class="text-white/70 text-xs mb-1">负责人：赵会长 13400134000</p>
+                            <p class="text-white/70 text-xs">地址：太原市迎泽区迎泽大街100号</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="live-content" class="content-section hidden">
+                <h3 class="text-white text-base font-bold mb-2">直播列表</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live="{&quot;name&quot;:&quot;生态讲解&quot;,&quot;platform&quot;:&quot;快手&quot;,&quot;nickname&quot;:&quot;生态达人&quot;,&quot;gender&quot;:&quot;男&quot;,&quot;content&quot;:&quot;生态应用讲解&quot;,&quot;status&quot;:&quot;直播中&quot;,&quot;id&quot;:&quot;eco_001&quot;,&quot;rating&quot;:5}">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-400 to-orange-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <p class="text-white text-sm font-medium text-center">生态达人</p>
+                        <div class="flex items-center text-xs text-white/70 mt-1">
+                            <i class="fa fa-video-camera text-red-400 mr-1"></i>
+                            <span>直播中</span>
+                        </div>
+                        <p class="text-white/70 text-xs text-center mt-1">生态应用讲解</p>
+                        <div class="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full mt-2">
+                            快手
+                        </div>
+                        <div class="flex mt-1">
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live="{&quot;name&quot;:&quot;技术教程&quot;,&quot;platform&quot;:&quot;抖音&quot;,&quot;nickname&quot;:&quot;技术大师&quot;,&quot;gender&quot;:&quot;男&quot;,&quot;content&quot;:&quot;技术部署教程&quot;,&quot;status&quot;:&quot;已结束&quot;,&quot;id&quot;:&quot;tech_002&quot;,&quot;rating&quot;:4}">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <p class="text-white text-sm font-medium text-center">技术大师</p>
+                        <div class="flex items-center text-xs text-white/70 mt-1">
+                            <i class="fa fa-clock-o text-gray-400 mr-1"></i>
+                            <span>已结束</span>
+                        </div>
+                        <p class="text-white/70 text-xs text-center mt-1">派节点技术部署</p>
+                        <div class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full mt-2">
+                            抖音
+                        </div>
+                        <div class="flex mt-1">
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live="{&quot;name&quot;:&quot;社区动态&quot;,&quot;platform&quot;:&quot;YouTube&quot;,&quot;nickname&quot;:&quot;社区助手&quot;,&quot;gender&quot;:&quot;女&quot;,&quot;content&quot;:&quot;社区最新动态&quot;,&quot;status&quot;:&quot;直播中&quot;,&quot;id&quot;:&quot;community_003&quot;,&quot;rating&quot;:7}">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 to-red-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <p class="text-white text-sm font-medium text-center">社区助手</p>
+                        <div class="flex items-center text-xs text-white/70 mt-1">
+                            <i class="fa fa-video-camera text-red-400 mr-1"></i>
+                            <span>直播中</span>
+                        </div>
+                        <p class="text-white/70 text-xs text-center mt-1">社区最新动态</p>
+                        <div class="bg-red-500/20 text-red-400 text-xs px-2 py-1 rounded-full mt-2">
+                            YouTube
+                        </div>
+                        <div class="flex mt-1">
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live="{&quot;name&quot;:&quot;使用技巧&quot;,&quot;platform&quot;:&quot;B站&quot;,&quot;nickname&quot;:&quot;技巧专家&quot;,&quot;gender&quot;:&quot;男&quot;,&quot;content&quot;:&quot;使用效率提升&quot;,&quot;status&quot;:&quot;已结束&quot;,&quot;id&quot;:&quot;tips_004&quot;,&quot;rating&quot;:3}">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-400 to-teal-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <p class="text-white text-sm font-medium text-center">技巧专家</p>
+                        <div class="flex items-center text-xs text-white/70 mt-1">
+                            <i class="fa fa-clock-o text-gray-400 mr-1"></i>
+                            <span>已结束</span>
+                        </div>
+                        <p class="text-white/70 text-xs text-center mt-1">派使用效率提升</p>
+                        <div class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full mt-2">
+                            B站
+                        </div>
+                        <div class="flex mt-1">
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live="{&quot;name&quot;:&quot;市场分析&quot;,&quot;platform&quot;:&quot;快手&quot;,&quot;nickname&quot;:&quot;分析师&quot;,&quot;gender&quot;:&quot;男&quot;,&quot;content&quot;:&quot;市场策略分析&quot;,&quot;status&quot;:&quot;直播中&quot;,&quot;id&quot;:&quot;market_005&quot;,&quot;rating&quot;:6}">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <p class="text-white text-sm font-medium text-center">分析师</p>
+                        <div class="flex items-center text-xs text-white/70 mt-1">
+                            <i class="fa fa-video-camera text-red-400 mr-1"></i>
+                            <span>直播中</span>
+                        </div>
+                        <p class="text-white/70 text-xs text-center mt-1">交易所派币分析</p>
+                        <div class="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full mt-2">
+                            快手
+                        </div>
+                        <div class="flex mt-1">
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live="{&quot;name&quot;:&quot;新手教程&quot;,&quot;platform&quot;:&quot;小红书&quot;,&quot;nickname&quot;:&quot;小导师&quot;,&quot;gender&quot;:&quot;女&quot;,&quot;content&quot;:&quot;新手入门指导&quot;,&quot;status&quot;:&quot;已结束&quot;,&quot;id&quot;:&quot;newbie_006&quot;,&quot;rating&quot;:2}">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <p class="text-white text-sm font-medium text-center">小导师</p>
+                        <div class="flex items-center text-xs text-white/70 mt-1">
+                            <i class="fa fa-clock-o text-gray-400 mr-1"></i>
+                            <span>已结束</span>
+                        </div>
+                        <p class="text-white/70 text-xs text-center mt-1">派新手入门指导</p>
+                        <div class="bg-pink-500/20 text-pink-400 text-xs px-2 py-1 rounded-full mt-2">
+                            小红书
+                        </div>
+                        <div class="flex mt-1">
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                            <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="node-content" class="content-section hidden">
+                <h3 class="text-white text-base font-bold mb-2">节点状态</h3>
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                    <div class="bg-black/30 p-2 rounded-lg text-center">
+                        <p class="text-white text-xl font-bold">127</p>
+                        <p class="text-white/70 text-xs">活跃节点</p>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg text-center">
+                        <p class="text-white text-xl font-bold">99.9%</p>
+                        <p class="text-white/70 text-xs">在线率</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-black/30 p-3 rounded-lg node-item" data-node="{&quot;name&quot;:&quot;北京派节点&quot;,&quot;contact&quot;:&quot;李先生 13800138000&quot;,&quot;type&quot;:&quot;个人&quot;,&quot;uptime&quot;:&quot;365天&quot;,&quot;rating&quot;:5,&quot;status&quot;:&quot;运行中&quot;,&quot;cost&quot;:&quot;500元/月&quot;,&quot;reward&quot;:&quot;0.5-1 PI/天&quot;,&quot;local&quot;:15,&quot;foreign&quot;:25,&quot;province&quot;:&quot;北京市&quot;,&quot;city&quot;:&quot;朝阳区&quot;,&quot;service_count&quot;:120,&quot;service_time&quot;:&quot;1年&quot;,&quot;reputation&quot;:&quot;良好&quot;,&quot;description&quot;:&quot;为北京地区派友提供稳定的节点服务，支持本地社区建设&quot;}">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-white text-sm font-medium">北京派节点</p>
+                            <div class="flex items-center">
+                                <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1 animate-pulse"></span>
+                                <span class="text-xs text-green-400">在线</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-white/70 text-xs">
+                            <p><span class="text-white/50">联系人：</span>李先生 13800138000</p>
+                            <p><span class="text-white/50">类型：</span>个人节点</p>
+                            <p><span class="text-white/50">运行时间：</span>365天</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs"></i>
+                            </div>
+                            <button class="text-primary text-xs hover:underline">联系</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 p-3 rounded-lg node-item" data-node="{&quot;name&quot;:&quot;北京派节点&quot;,&quot;contact&quot;:&quot;王女士 13900139000&quot;,&quot;type&quot;:&quot;社区&quot;,&quot;uptime&quot;:&quot;730天&quot;,&quot;rating&quot;:7,&quot;status&quot;:&quot;运行中&quot;,&quot;cost&quot;:&quot;1000元/月&quot;,&quot;reward&quot;:&quot;1-2 PI/天&quot;,&quot;local&quot;:25,&quot;foreign&quot;:45,&quot;province&quot;:&quot;北京市&quot;,&quot;city&quot;:&quot;海淀区&quot;,&quot;service_count&quot;:200,&quot;service_time&quot;:&quot;2年&quot;,&quot;reputation&quot;:&quot;优秀&quot;,&quot;description&quot;:&quot;北京最大的社区节点，为本地派友提供专业的技术支持和社区服务&quot;}">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-white text-sm font-medium">湖南派节点</p>
+                            <div class="flex items-center">
+                                <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1 animate-pulse"></span>
+                                <span class="text-xs text-green-400">在线</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-white/70 text-xs">
+                            <p><span class="text-white/50">联系人：</span>王女士 13900139000</p>
+                            <p><span class="text-white/50">类型：</span>社区节点</p>
+                            <p><span class="text-white/50">运行时间：</span>730天</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs"></i>
+                            </div>
+                            <button class="text-primary text-xs hover:underline">联系</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 p-3 rounded-lg node-item" data-node="{&quot;name&quot;:&quot;山东太极俱乐部节点&quot;,&quot;contact&quot;:&quot;太极张 13700137000&quot;,&quot;type&quot;:&quot;俱乐部&quot;,&quot;uptime&quot;:&quot;180天&quot;,&quot;rating&quot;:6,&quot;status&quot;:&quot;运行中&quot;,&quot;cost&quot;:&quot;800元/月&quot;,&quot;reward&quot;:&quot;0.8-1.5 PI/天&quot;,&quot;local&quot;:8,&quot;foreign&quot;:12,&quot;province&quot;:&quot;山东省&quot;,&quot;city&quot;:&quot;济南市&quot;,&quot;service_count&quot;:85,&quot;service_time&quot;:&quot;6个月&quot;,&quot;reputation&quot;:&quot;良好&quot;,&quot;description&quot;:&quot;太极俱乐部运营的节点，为当地派友提供稳定的网络服务&quot;}">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-white text-sm font-medium">山东太极俱乐部节点</p>
+                            <div class="flex items-center">
+                                <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1 animate-pulse"></span>
+                                <span class="text-xs text-green-400">在线</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-white/70 text-xs">
+                            <p><span class="text-white/50">联系人：</span>太极张 13700137000</p>
+                            <p><span class="text-white/50">类型：</span>俱乐部节点</p>
+                            <p><span class="text-white/50">运行时间：</span>180天</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                            </div>
+                            <button class="text-primary text-xs hover:underline">联系</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 p-3 rounded-lg node-item" data-node="{&quot;name&quot;:&quot;山东泰山商会节点&quot;,&quot;contact&quot;:&quot;商会刘 13600136000&quot;,&quot;type&quot;:&quot;商会&quot;,&quot;uptime&quot;:&quot;270天&quot;,&quot;rating&quot;:4,&quot;status&quot;:&quot;运行中&quot;,&quot;cost&quot;:&quot;1200元/月&quot;,&quot;reward&quot;:&quot;1.2-2.5 PI/天&quot;,&quot;local&quot;:12,&quot;foreign&quot;:18,&quot;province&quot;:&quot;山东省&quot;,&quot;city&quot;:&quot;泰安市&quot;,&quot;service_count&quot;:150,&quot;service_time&quot;:&quot;9个月&quot;,&quot;reputation&quot;:&quot;一般&quot;,&quot;description&quot;:&quot;泰山商会投资运营的节点，服务于当地商业社区&quot;}">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-white text-sm font-medium">山东泰山商会节点</p>
+                            <div class="flex items-center">
+                                <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1 animate-pulse"></span>
+                                <span class="text-xs text-green-400">在线</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-white/70 text-xs">
+                            <p><span class="text-white/50">联系人：</span>商会刘 13600136000</p>
+                            <p><span class="text-white/50">类型：</span>商会节点</p>
+                            <p><span class="text-white/50">运行时间：</span>270天</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                            </div>
+                            <button class="text-primary text-xs hover:underline">联系</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 p-3 rounded-lg node-item" data-node="{&quot;name&quot;:&quot;山东淄博太极队节点&quot;,&quot;contact&quot;:&quot;赵教练 13500135000&quot;,&quot;type&quot;:&quot;俱乐部&quot;,&quot;uptime&quot;:&quot;90天&quot;,&quot;rating&quot;:3,&quot;status&quot;:&quot;停止&quot;,&quot;cost&quot;:&quot;600元/月&quot;,&quot;reward&quot;:&quot;0.3-0.8 PI/天&quot;,&quot;local&quot;:5,&quot;foreign&quot;:8,&quot;province&quot;:&quot;山西省&quot;,&quot;city&quot;:&quot;太原市&quot;,&quot;service_count&quot;:45,&quot;service_time&quot;:&quot;3个月&quot;,&quot;reputation&quot;:&quot;较差&quot;,&quot;description&quot;:&quot;由于技术原因暂时停止运营，正在进行升级改造&quot;}">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-white text-sm font-medium">山西太原队节点</p>
+                            <div class="flex items-center">
+                                <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1 animate-pulse"></span>
+                                <span class="text-xs text-green-400">在线</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-white/70 text-xs">
+                            <p><span class="text-white/50">联系人：</span>赵教练 13500135000</p>
+                            <p><span class="text-white/50">类型：</span>俱乐部节点</p>
+                            <p><span class="text-white/50">运行时间：</span>90天</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                            </div>
+                            <button class="text-primary text-xs hover:underline">联系</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 p-3 rounded-lg node-item" data-node="{&quot;name&quot;:&quot;山东临沂太极协会节点&quot;,&quot;contact&quot;:&quot;协会李 13400134000&quot;,&quot;type&quot;:&quot;协会&quot;,&quot;uptime&quot;:&quot;150天&quot;,&quot;rating&quot;:2,&quot;status&quot;:&quot;运行中&quot;,&quot;cost&quot;:&quot;700元/月&quot;,&quot;reward&quot;:&quot;0.5-1.2 PI/天&quot;,&quot;local&quot;:6,&quot;foreign&quot;:10,&quot;province&quot;:&quot;上海市&quot;,&quot;city&quot;:&quot;浦东新区&quot;,&quot;service_count&quot;:60,&quot;service_time&quot;:&quot;5个月&quot;,&quot;reputation&quot;:&quot;一般&quot;,&quot;description&quot;:&quot;上海派俱乐部运营的社区节点，为当地派友提供基础服务&quot;}">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-white text-sm font-medium">上海派俱乐部节点</p>
+                            <div class="flex items-center">
+                                <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1 animate-pulse"></span>
+                                <span class="text-xs text-green-400">在线</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-white/70 text-xs">
+                            <p><span class="text-white/50">联系人：</span>协会李 13400134000</p>
+                            <p><span class="text-white/50">类型：</span>协会节点</p>
+                            <p><span class="text-white/50">运行时间：</span>150天</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs mr-0.5"></i>
+                                <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                            </div>
+                            <button class="text-primary text-xs hover:underline">联系</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="ecosystem-content" class="content-section hidden">
+                <h3 class="text-white text-base font-bold mb-2">生态项目</h3>
+                <div class="space-y-2">
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center">
+                        <i class="fa fa-shopping-cart text-primary mr-2"></i>
+                        <p class="text-white/90 text-sm">PI商城</p>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg flex items-center">
+                        <i class="fa fa-exchange text-primary mr-2"></i>
+                        <p class="text-white/90 text-sm">PI交易平台</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="bg-black/80 backdrop-blur-md border-t border-white/10 px-2 py-2">
+        <div class="flex justify-around">
+            <button class="nav-button active" onclick="switchTab('home')">
+                <i class="fa fa-home"></i>
+                <span>首页</span>
+            </button>
+            <button class="nav-button" onclick="switchTab('mine')">
+                <i class="fa fa-pie-chart"></i>
+                <span>赚PI</span>
+            </button>
+            <button class="nav-button" onclick="switchTab('game')">
+                <i class="fa fa-gamepad"></i>
+                <span>全民游戏</span>
+            </button>
+            <button class="nav-button" onclick="switchTab('wallet')">
+                <i class="fa fa-wallet"></i>
+                <span>钱包</span>
+            </button>
+            <button class="nav-button" onclick="switchTab('profile')">
+                <i class="fa fa-user"></i>
+                <span>我的</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 活动详情对话框 -->
+    <div id="activity-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg w-11/12 max-w-md p-4">
+            <div class="flex justify-between items-center mb-3">
+                <h3 id="modal-title" class="text-white text-lg font-bold"></h3>
+                <button id="close-modal" class="text-white/70 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-2 text-white/90">
+                <p><span class="text-white/70">时间：</span><span id="modal-date"></span></p>
+                <p><span class="text-white/70">地点：</span><span id="modal-location"></span></p>
+                <p><span class="text-white/70">联系人：</span><span id="modal-contact"></span></p>
+                <p><span class="text-white/70">规模：</span><span id="modal-size"></span></p>
+                <p><span class="text-white/70">费用：</span><span id="modal-fee"></span></p>
+                <p><span class="text-white/70">状态：</span><span id="modal-status"></span></p>
+                <p><span class="text-white/70">省份：</span><span id="modal-province"></span></p>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button id="join-activity" class="bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm">
+                    我要参加
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 直播详情对话框 -->
+    <div id="live-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg w-11/12 max-w-md p-4">
+            <div class="flex justify-between items-center mb-3">
+                <h3 id="live-modal-title" class="text-white text-lg font-bold"></h3>
+                <button id="close-live-modal" class="text-white/70 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col items-center mb-4">
+                <div id="live-modal-avatar" class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-white font-bold text-2xl mb-3">
+                    <i class="fa fa-user"></i>
+                </div>
+                <p id="live-modal-nickname" class="text-white text-lg font-medium"></p>
+                <div id="live-modal-platform" class="mt-2 px-3 py-1 rounded-full text-sm"></div>
+                <div id="live-modal-rating" class="flex mt-2">
+                    <!-- 星级评分将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            <div class="space-y-2 text-white/90">
+                <p><span class="text-white/70">直播内容：</span><span id="live-modal-content"></span></p>
+                <p><span class="text-white/70">性别：</span><span id="live-modal-gender"></span></p>
+                <p><span class="text-white/70">状态：</span><span id="live-modal-status"></span></p>
+                <p><span class="text-white/70">平台ID：</span><span id="live-modal-id" class="font-mono"></span></p>
+            </div>
+            <!-- 互动区域 -->
+            <div class="mt-4 space-y-3">
+                <div class="flex space-x-2">
+                    <button id="like-btn" class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary py-2 px-4 rounded-lg text-sm flex items-center justify-center">
+                        <i class="fa fa-heart-o mr-2"></i>
+                        <span>点赞</span>
+                        <span id="like-count" class="ml-1">0</span>
+                    </button>
+                    <button id="comment-btn" class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary py-2 px-4 rounded-lg text-sm flex items-center justify-center">
+                        <i class="fa fa-comment-o mr-2"></i>
+                        <span>评论</span>
+                    </button>
+                    <button id="share-btn" class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary py-2 px-4 rounded-lg text-sm flex items-center justify-center">
+                        <i class="fa fa-share-alt mr-2"></i>
+                        <span>分享</span>
+                    </button>
+                </div>
+                
+                <!-- 评论输入框 -->
+                <div id="comment-section" class="hidden">
+                    <div class="relative">
+                        <input type="text" id="comment-input" placeholder="输入评论..." class="w-full bg-black/30 text-white text-sm rounded-lg py-2 px-4 pr-10">
+                        <button id="send-comment" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-primary">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div id="comments-list" class="mt-2 max-h-32 overflow-y-auto">
+                        <!-- 评论列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <button id="copy-id-btn" class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm">
+                        复制平台ID
+                    </button>
+                    <button id="open-live-btn" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg text-sm">
+                        进入直播间
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 节点详情对话框 -->
+    <div id="node-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg w-11/12 max-w-md p-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h3 id="node-modal-title" class="text-white text-lg font-bold"></h3>
+                <button id="close-node-modal" class="text-white/70 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col items-center mb-4">
+                <div id="node-modal-avatar" class="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-teal-600 flex items-center justify-center text-white font-bold text-3xl mb-3">
+                    节
+                </div>
+                <div id="node-modal-rating" class="flex mb-2">
+                    <!-- 星级评分将通过JavaScript动态生成 -->
+                </div>
+                <div id="node-modal-type" class="bg-primary/20 text-primary text-sm px-3 py-1 rounded-full">
+                    个人节点
+                </div>
+            </div>
+            <div class="space-y-3 text-white/90">
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">状态</p>
+                        <p id="node-modal-status" class="text-green-400 text-sm font-medium">运行中</p>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">运行时间</p>
+                        <p id="node-modal-uptime" class="text-white text-sm font-medium"></p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">节点费用</p>
+                        <p id="node-modal-cost" class="text-white text-sm font-medium"></p>
+                    </div>
+                    <div class="bg-black/30 p-2 rounded-lg">
+                        <p class="text-white/70 text-xs mb-1">日产量预估</p>
+                        <p id="node-modal-reward" class="text-white text-sm font-medium"></p>
+                    </div>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">节点位置</p>
+                    <p id="node-modal-location" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">服务人数</p>
+                    <p id="node-modal-service-count" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">服务时间</p>
+                    <p id="node-modal-service-time" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">口碑评价</p>
+                    <p id="node-modal-reputation" class="text-white text-sm font-medium"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">联系人</p>
+                    <p id="node-modal-contact" class="text-white text-sm"></p>
+                </div>
+
+                <div class="bg-black/30 p-3 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">节点描述</p>
+                    <p id="node-modal-description" class="text-white text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-black/30 p-2 rounded-lg">
+                    <p class="text-white/70 text-xs mb-1">节点统计</p>
+                    <div class="grid grid-cols-2 gap-2 mt-1">
+                        <div>
+                            <p class="text-white/70 text-xs">当地节点</p>
+                            <p id="node-modal-local" class="text-white text-sm font-medium">12</p>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-xs">外省节点</p>
+                            <p id="node-modal-foreign" class="text-white text-sm font-medium">8</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 space-y-2">
+                <button id="call-node-btn" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg text-sm">
+                    <i class="fa fa-phone mr-2"></i>联系负责人
+                </button>
+                <button id="visit-node-btn" class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm">
+                    <i class="fa fa-info-circle mr-2"></i>查看详情
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 创建数据地球动画
+        function createDataEarth() {
+            const container = document.getElementById('earth-container');
+            const particlesCount = 200; // 调整粒子数量
+            let currentColor = '#8B5CF6'; // 初始颜色：紫色
+            
+            // 清空容器
+            container.innerHTML = '';
+            
+            // 定义主要大陆轮廓的近似区域（使用经纬度范围）
+            const continents = [
+                // 北美洲
+                {phiMin: 0.3, phiMax: 0.8, thetaMin: 0.8, thetaMax: 1.8},
+                // 南美洲
+                {phiMin: 0.8, phiMax: 1.3, thetaMin: 0.8, thetaMax: 1.8},
+                // 欧洲和非洲
+                {phiMin: 0.4, phiMax: 1.2, thetaMin: 2.5, thetaMax: 3.8},
+                // 亚洲
+                {phiMin: 0.2, phiMax: 1.0, thetaMin: 3.8, thetaMax: 5.2},
+                // 澳大利亚
+                {phiMin: 0.9, phiMax: 1.3, thetaMin: 4.2, thetaMax: 5.0}
+            ];
+            
+            // 定义主要国家轮廓的线条点（简化版）
+            const countryLines = {
+                // 中国轮廓（简化）
+                china: [
+                    {phi: 0.4, theta: 4.2}, {phi: 0.4, theta: 4.8},
+                    {phi: 0.6, theta: 5.0}, {phi: 0.8, theta: 4.8},
+                    {phi: 0.8, theta: 4.4}, {phi: 0.6, theta: 4.2}
+                ],
+                // 美国轮廓（简化）
+                usa: [
+                    {phi: 0.4, theta: 1.2}, {phi: 0.4, theta: 1.6},
+                    {phi: 0.6, theta: 1.8}, {phi: 0.8, theta: 1.6},
+                    {phi: 0.8, theta: 1.2}, {phi: 0.6, theta: 1.0}
+                ],
+                // 澳大利亚轮廓（简化）
+                australia: [
+                    {phi: 1.0, theta: 4.4}, {phi: 1.0, theta: 4.8},
+                    {phi: 1.2, theta: 4.9}, {phi: 1.3, theta: 4.7},
+                    {phi: 1.2, theta: 4.4}, {phi: 1.1, theta: 4.3}
+                ]
+            };
+            
+            // 创建粒子
+            for (let i = 0; i < particlesCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.backgroundColor = currentColor;
+                
+                let phi, theta;
+                let isContinentParticle = false;
+                
+                // 70%的粒子分布在大陆区域，30%随机分布
+                if (Math.random() < 0.7) {
+                    // 选择一个大陆
+                    const continent = continents[Math.floor(Math.random() * continents.length)];
+                    phi = continent.phiMin + Math.random() * (continent.phiMax - continent.phiMin);
+                    theta = continent.thetaMin + Math.random() * (continent.thetaMax - continent.thetaMin);
+                    isContinentParticle = true;
+                } else {
+                    // 随机位置
+                    phi = Math.acos(-1 + (2 * Math.random()));
+                    theta = 2 * Math.PI * Math.random();
+                }
+                
+                const radius = 60; // 地球半径
+                const x = radius * Math.sin(phi) * Math.cos(theta);
+                const y = radius * Math.sin(phi) * Math.sin(theta);
+                const z = radius * Math.cos(phi);
+                
+                // 存储初始位置和属性
+                particle.dataset.x = x;
+                particle.dataset.y = y;
+                particle.dataset.z = z;
+                particle.dataset.isContinent = isContinentParticle;
+                
+                // 大陆粒子稍大一些
+                if (isContinentParticle) {
+                    particle.style.width = '3px';
+                    particle.style.height = '3px';
+                }
+                
+                // 设置位置
+                updateParticlePosition(particle, x, y, z);
+                
+                container.appendChild(particle);
+            }
+            
+            // 创建国家轮廓线条
+            createCountryLines(countryLines, currentColor);
+            
+            // 开始旋转动画
+            animateEarth();
+            
+            // 颜色变化效果
+            setInterval(() => {
+                currentColor = currentColor === '#8B5CF6' ? '#10B981' : '#8B5CF6'; // 紫绿切换
+                
+                // 更新粒子颜色
+                const particles = document.querySelectorAll('.particle');
+                particles.forEach(particle => {
+                    particle.style.transition = 'background-color 1s ease';
+                    particle.style.backgroundColor = currentColor;
+                });
+                
+                // 更新线条颜色
+                const lines = document.querySelectorAll('.country-line');
+                lines.forEach(line => {
+                    line.style.transition = 'stroke 1s ease';
+                    line.style.stroke = currentColor;
+                });
+            }, 4000); // 每4秒切换一次颜色
+        }
+        
+        // 创建国家轮廓线条
+        function createCountryLines(countryLines, color) {
+            const container = document.getElementById('earth-container');
+            const radius = 60;
+            
+            // 创建SVG元素用于绘制线条
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '120');
+            svg.setAttribute('height', '120');
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.pointerEvents = 'none'; // 允许点击穿透
+            
+            // 为每个国家创建路径
+            Object.keys(countryLines).forEach(country => {
+                const points = countryLines[country];
+                let pathData = '';
+                
+                points.forEach((point, index) => {
+                    const phi = point.phi;
+                    const theta = point.theta;
+                    
+                    const x = radius * Math.sin(phi) * Math.cos(theta);
+                    const y = radius * Math.sin(phi) * Math.sin(theta);
+                    const z = radius * Math.cos(phi);
+                    
+                    // 3D投影
+                    const scale = 1 + z / 100;
+                    const translateX = x + 60;
+                    const translateY = y + 60;
+                    
+                    // 存储3D坐标用于旋转
+                    const pointData = {x, y, z};
+                    
+                    if (index === 0) {
+                        pathData = `M ${translateX} ${translateY}`;
+                    } else {
+                        pathData += ` L ${translateX} ${translateY}`;
+                    }
+                });
+                
+                // 闭合路径
+                pathData += ' Z';
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('class', 'country-line');
+                path.style.stroke = color;
+                path.style.strokeWidth = '1.5';
+                path.style.fill = 'none';
+                path.style.opacity = '0.6';
+                
+                // 存储所有点的3D坐标用于旋转
+                path.dataset.country = country;
+                path.dataset.points = JSON.stringify(points);
+                
+                svg.appendChild(path);
+            });
+            
+            container.appendChild(svg);
+        }
+        
+        function updateParticlePosition(particle, x, y, z) {
+            // 简单的3D投影
+            const scale = 1 + z / 100;
+            const translateX = x + 60; // 中心偏移
+            const translateY = y + 60;
+            
+            particle.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+            
+            // 根据z轴位置调整透明度
+            const baseOpacity = particle.dataset.isContinent === 'true' ? 0.8 : 0.4;
+            particle.style.opacity = baseOpacity + (z / 300);
+        }
+        
+        function animateEarth() {
+            const particles = document.querySelectorAll('.particle');
+            const lines = document.querySelectorAll('.country-line');
+            let angle = 0;
+            const radius = 60;
+            
+            function rotate() {
+                angle += 0.003; // 减慢旋转速度，更自然
+                
+                // 旋转粒子
+                particles.forEach(particle => {
+                    const x = parseFloat(particle.dataset.x);
+                    const z = parseFloat(particle.dataset.z);
+                    
+                    // 绕Y轴旋转
+                    const newX = x * Math.cos(angle) - z * Math.sin(angle);
+                    const newZ = x * Math.sin(angle) + z * Math.cos(angle);
+                    
+                    updateParticlePosition(particle, newX, parseFloat(particle.dataset.y), newZ);
+                });
+                
+                // 旋转国家轮廓线条
+                lines.forEach(line => {
+                    const points = JSON.parse(line.dataset.points);
+                    let pathData = '';
+                    
+                    points.forEach((point, index) => {
+                        const phi = point.phi;
+                        const theta = point.theta;
+                        
+                        // 计算3D坐标
+                        let x = radius * Math.sin(phi) * Math.cos(theta);
+                        let z = radius * Math.cos(phi);
+                        
+                        // 绕Y轴旋转
+                        const newX = x * Math.cos(angle) - z * Math.sin(angle);
+                        const newZ = x * Math.sin(angle) + z * Math.cos(angle);
+                        
+                        // 3D投影
+                        const scale = 1 + newZ / 100;
+                        const translateX = newX + 60;
+                        const translateY = radius * Math.sin(phi) * Math.sin(theta) + 60;
+                        
+                        if (index === 0) {
+                            pathData = `M ${translateX} ${translateY}`;
+                        } else {
+                            pathData += ` L ${translateX} ${translateY}`;
+                        }
+                    });
+                    
+                    // 闭合路径
+                    pathData += ' Z';
+                    line.setAttribute('d', pathData);
+                    
+                    // 根据旋转角度调整线条的可见性
+                    const country = line.dataset.country;
+                    const mainTheta = JSON.parse(line.dataset.points)[0].theta;
+                    const rotatedTheta = (mainTheta + angle) % (2 * Math.PI);
+                    
+                    // 当国家转到背面时降低透明度
+                    if (rotatedTheta > Math.PI * 0.8 && rotatedTheta < Math.PI * 1.8) {
+                        line.style.opacity = '0.2';
+                    } else {
+                        line.style.opacity = '0.6';
+                    }
+                });
+                
+                requestAnimationFrame(rotate);
+            }
+            
+            rotate();
+        }
+        
+        // 页面加载完成后初始化地球
+
+        window.addEventListener('DOMContentLoaded', () => {
+            createDataEarth();
+        });
+
+        // 活动详情对话框功能
+        function setupActivityModal() {
+            const modal = document.getElementById('activity-modal');
+            const closeBtn = document.getElementById('close-modal');
+            const joinBtn = document.getElementById('join-activity');
+            
+            // 关闭对话框
+            closeBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+            
+            // 点击对话框外部关闭
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+            
+            // 参加活动按钮
+            joinBtn.addEventListener('click', () => {
+                alert('报名成功！我们会尽快与您联系。');
+                modal.classList.add('hidden');
+            });
+            
+            // 为所有活动项添加点击事件
+            document.querySelectorAll('.activity-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const activityData = JSON.parse(item.dataset.activity);
+                    
+                    // 填充对话框内容
+                    document.getElementById('modal-title').textContent = activityData.name;
+                    document.getElementById('modal-date').textContent = activityData.date;
+                    document.getElementById('modal-location').textContent = activityData.location;
+                    document.getElementById('modal-contact').textContent = activityData.contact;
+                    document.getElementById('modal-size').textContent = activityData.size;
+                    document.getElementById('modal-fee').textContent = activityData.fee;
+                    
+                    // 设置状态文本和颜色
+                    const statusElem = document.getElementById('modal-status');
+                    statusElem.textContent = activityData.status;
+                    statusElem.className = activityData.status === '进行中' ? 'text-green-400' : 'text-red-400';
+                    
+                    document.getElementById('modal-province').textContent = activityData.province;
+                    
+                    // 显示对话框
+                    modal.classList.remove('hidden');
+                });
+            });
+        }
+        
+        // 直播详情对话框功能
+        function setupLiveModal() {
+            const modal = document.getElementById('live-modal');
+            const closeBtn = document.getElementById('close-live-modal');
+            const copyBtn = document.getElementById('copy-id-btn');
+            const openBtn = document.getElementById('open-live-btn');
+            const likeBtn = document.getElementById('like-btn');
+            const commentBtn = document.getElementById('comment-btn');
+            const shareBtn = document.getElementById('share-btn');
+            const sendCommentBtn = document.getElementById('send-comment');
+            const commentInput = document.getElementById('comment-input');
+            const commentSection = document.getElementById('comment-section');
+            const commentsList = document.getElementById('comments-list');
+            const likeCount = document.getElementById('like-count');
+            
+            // 模拟评论数据
+            let comments = [];
+            let currentLikes = 0;
+            let isLiked = false;
+            
+            // 关闭对话框
+            closeBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                // 重置评论区状态
+                commentSection.classList.add('hidden');
+                commentsList.innerHTML = '';
+                commentInput.value = '';
+                // 重置点赞状态
+                isLiked = false;
+                likeBtn.innerHTML = '<i class="fa fa-heart-o mr-2"></i><span>点赞</span><span id="like-count" class="ml-1">' + currentLikes + '</span>';
+            });
+            
+            // 点击对话框外部关闭
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    // 重置评论区状态
+                    commentSection.classList.add('hidden');
+                    commentsList.innerHTML = '';
+                    commentInput.value = '';
+                    // 重置点赞状态
+                    isLiked = false;
+                    likeBtn.innerHTML = '<i class="fa fa-heart-o mr-2"></i><span>点赞</span><span id="like-count" class="ml-1">' + currentLikes + '</span>';
+                }
+            });
+            
+            // 复制平台ID
+            copyBtn.addEventListener('click', () => {
+                const idText = document.getElementById('live-modal-id').textContent;
+                navigator.clipboard.writeText(idText).then(() => {
+                    alert('平台ID复制成功！');
+                }).catch(() => {
+                    alert('复制失败，请手动复制。');
+                });
+            });
+            
+            // 进入直播间
+            openBtn.addEventListener('click', () => {
+                const platform = document.getElementById('live-modal-platform').textContent;
+                const id = document.getElementById('live-modal-id').textContent;
+                alert(`请在${platform}平台搜索ID: ${id}进入直播间`);
+            });
+            
+            // 点赞功能
+            likeBtn.addEventListener('click', () => {
+                if (isLiked) {
+                    currentLikes--;
+                    likeBtn.innerHTML = '<i class="fa fa-heart-o mr-2"></i><span>点赞</span><span id="like-count" class="ml-1">' + currentLikes + '</span>';
+                } else {
+                    currentLikes++;
+                    likeBtn.innerHTML = '<i class="fa fa-heart mr-2"></i><span>已点赞</span><span id="like-count" class="ml-1">' + currentLikes + '</span>';
+                    likeBtn.classList.add('like-animation');
+                    setTimeout(() => likeBtn.classList.remove('like-animation'), 500);
+                }
+                isLiked = !isLiked;
+            });
+            
+            // 评论功能
+            commentBtn.addEventListener('click', () => {
+                commentSection.classList.toggle('hidden');
+            });
+            
+            // 发送评论
+            sendCommentBtn.addEventListener('click', () => {
+                const commentText = commentInput.value.trim();
+                if (commentText) {
+                    const newComment = {
+                        id: Date.now(),
+                        text: commentText,
+                        user: '我',
+                        time: new Date().toLocaleTimeString()
+                    };
+                    comments.unshift(newComment);
+                    renderComments();
+                    commentInput.value = '';
+                }
+            });
+            
+            // 按回车键发送评论
+            commentInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendCommentBtn.click();
+                }
+            });
+            
+            // 分享功能
+            shareBtn.addEventListener('click', () => {
+                const liveData = JSON.parse(document.querySelector('.live-item.active')?.dataset.live || '{}');
+                const shareText = `推荐直播：${liveData.name} - ${liveData.nickname}`;
+                if (navigator.share) {
+                    navigator.share({
+                        title: liveData.name,
+                        text: shareText,
+                        url: window.location.href
+                    }).catch(err => {
+                        console.error('分享失败:', err);
+                        alert('分享功能暂不可用');
+                    });
+                } else {
+                    // 复制分享文本到剪贴板
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert('分享链接已复制到剪贴板');
+                    }).catch(() => {
+                        alert('复制失败，请手动复制分享内容');
+                    });
+                }
+            });
+            
+            // 渲染评论列表
+            function renderComments() {
+                commentsList.innerHTML = '';
+                comments.forEach(comment => {
+                    const commentElem = document.createElement('div');
+                    commentElem.className = 'bg-black/30 p-2 rounded-lg mb-2 text-xs';
+                    commentElem.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <span class="text-primary font-medium">${comment.user}</span>
+                            <span class="text-white/50">${comment.time}</span>
+                        </div>
+                        <p class="text-white/90 mt-1">${comment.text}</p>
+                    `;
+                    commentsList.appendChild(commentElem);
+                });
+            }
+            
+            // 为主播项添加点击事件
+            document.querySelectorAll('.live-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    // 移除其他项的active类
+                    document.querySelectorAll('.live-item').forEach(i => i.classList.remove('active'));
+                    // 添加当前项的active类
+                    item.classList.add('active');
+                    
+                    const liveData = JSON.parse(item.dataset.live);
+                    
+                    // 填充对话框内容
+                    document.getElementById('live-modal-title').textContent = liveData.name;
+                    document.getElementById('live-modal-nickname').textContent = liveData.nickname;
+                    document.getElementById('live-modal-content').textContent = liveData.content;
+                    document.getElementById('live-modal-gender').textContent = liveData.gender;
+                    document.getElementById('live-modal-status').textContent = liveData.status;
+                    document.getElementById('live-modal-id').textContent = liveData.id;
+                    
+                    // 设置星级评分
+                    const ratingElem = document.getElementById('live-modal-rating');
+                    ratingElem.innerHTML = '';
+                    const rating = liveData.rating || 0;
+                    for (let i = 1; i <= 7; i++) {
+                        const star = document.createElement('i');
+                        star.className = i <= rating ? 'fa fa-star text-yellow-400 text-xs mr-0.5' : 'fa fa-star-o text-yellow-400 text-xs mr-0.5';
+                        ratingElem.appendChild(star);
+                    }
+                    
+                    // 设置平台标签样式
+                    const platformElem = document.getElementById('live-modal-platform');
+                    platformElem.textContent = liveData.platform;
+                    platformElem.className = 'mt-2 px-3 py-1 rounded-full text-sm';
+                    
+                    // 根据平台设置不同颜色
+                    switch(liveData.platform) {
+                        case '快手':
+                            platformElem.classList.add('bg-primary/20', 'text-primary');
+                            break;
+                        case '抖音':
+                            platformElem.classList.add('bg-blue-500/20', 'text-blue-400');
+                            break;
+                        case 'YouTube':
+                            platformElem.classList.add('bg-red-500/20', 'text-red-400');
+                            break;
+                        case 'B站':
+                            platformElem.classList.add('bg-green-500/20', 'text-green-400');
+                            break;
+                        case '小红书':
+                            platformElem.classList.add('bg-pink-500/20', 'text-pink-400');
+                            break;
+                        default:
+                            platformElem.classList.add('bg-gray-500/20', 'text-gray-400');
+                    }
+                    
+                    // 设置状态文本颜色
+                    const statusElem = document.getElementById('live-modal-status');
+                    statusElem.className = liveData.status === '直播中' ? 'text-red-400' : 'text-gray-400';
+                    
+                    // 重置点赞和评论
+                    currentLikes = Math.floor(Math.random() * 100);
+                    likeCount.textContent = currentLikes;
+                    isLiked = false;
+                    likeBtn.innerHTML = '<i class="fa fa-heart-o mr-2"></i><span>点赞</span><span id="like-count" class="ml-1">' + currentLikes + '</span>';
+                    
+                    comments = [
+                        { id: 1, text: '讲得很详细，学到了很多！', user: '用户A', time: '10:30' },
+                        { id: 2, text: '主播声音很好听', user: '用户B', time: '10:25' },
+                        { id: 3, text: '什么时候开始下一场直播？', user: '用户C', time: '10:20' }
+                    ];
+                    renderComments();
+                    
+                    // 显示对话框
+                    modal.classList.remove('hidden');
+                    commentSection.classList.add('hidden');
+                });
+            });
+        }
+        
+        // 社区详情对话框功能
+        function setupCommunityModal() {
+            const modal = document.getElementById('community-modal');
+            const closeBtn = document.getElementById('close-community-modal');
+            const callBtn = document.getElementById('call-community-btn');
+            const visitBtn = document.getElementById('visit-community-btn');
+            
+            // 关闭对话框
+            closeBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+            
+            // 点击对话框外部关闭
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+            
+            // 联系负责人
+            callBtn.addEventListener('click', () => {
+                const contact = document.getElementById('community-modal-contact').textContent;
+                const phone = contact.match(/\d{11}/)[0];
+                alert(`正在拨打 ${contact} 的电话...`);
+            });
+            
+            // 查看地址
+            visitBtn.addEventListener('click', () => {
+                const address = document.getElementById('community-modal-address').textContent;
+                alert(`正在打开地图导航到：${address}`);
+            });
+            
+            // 为所有社区项添加点击事件
+            document.querySelectorAll('.community-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const communityData = JSON.parse(item.dataset.community);
+                    
+                    // 填充对话框内容
+                    document.getElementById('community-modal-title').textContent = communityData.name;
+                    document.getElementById('community-modal-avatar').textContent = communityData.avatar;
+                    document.getElementById('community-modal-content').textContent = communityData.content;
+                    document.getElementById('community-modal-contact').textContent = communityData.contact;
+                    document.getElementById('community-modal-address').textContent = communityData.address;
+                    document.getElementById('community-modal-province').textContent = communityData.province;
+                    
+                    // 设置头像背景色
+                    const avatarColors = {
+                        '北': 'from-blue-400 to-purple-600',
+                        '广': 'from-green-400 to-teal-600',
+                        '山': 'from-red-400 to-orange-600',
+                        '上': 'from-purple-400 to-pink-600',
+                        '晋': 'from-cyan-400 to-blue-600'
+                    };
+                    const avatar = document.getElementById('community-modal-avatar');
+                    avatar.className = `w-20 h-20 rounded-full bg-gradient-to-br ${avatarColors[communityData.avatar] || 'from-blue-400 to-purple-600'} flex items-center justify-center text-white font-bold text-3xl mb-3`;
+                    
+                    // 生成星级评分
+                    const ratingContainer = document.getElementById('community-modal-rating');
+                    ratingContainer.innerHTML = '';
+                    for (let i = 1; i <= 7; i++) {
+                        const star = document.createElement('i');
+                        star.className = i <= communityData.rating ? 'fa fa-star text-yellow-400 text-sm mr-1' : 'fa fa-star-o text-yellow-400 text-sm mr-1';
+                        ratingContainer.appendChild(star);
+                    }
+                    
+                    // 显示对话框
+                    modal.classList.remove('hidden');
+                });
+            });
+        }
+        
+        // 节点详情对话框功能
+        function setupNodeModal() {
+            const modal = document.getElementById('node-modal');
+            const closeBtn = document.getElementById('close-node-modal');
+            const callBtn = document.getElementById('call-node-btn');
+            const visitBtn = document.getElementById('visit-node-btn');
+            
+            // 关闭对话框
+            closeBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+            
+            // 点击对话框外部关闭
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+            
+            // 联系负责人
+            callBtn.addEventListener('click', () => {
+                const contact = document.getElementById('node-modal-contact').textContent;
+                const phone = contact.match(/\d{11}/)[0];
+                alert(`正在拨打 ${contact} 的电话...`);
+            });
+            
+            // 查看详情
+            visitBtn.addEventListener('click', () => {
+                const nodeName = document.getElementById('node-modal-title').textContent;
+                alert(`正在加载 ${nodeName} 的详细信息...`);
+            });
+            
+            // 为所有节点项添加点击事件
+            document.querySelectorAll('.node-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const nodeData = JSON.parse(item.dataset.node);
+                    
+                    // 填充对话框内容
+                    document.getElementById('node-modal-title').textContent = nodeData.name;
+                    document.getElementById('node-modal-status').textContent = nodeData.status;
+                    document.getElementById('node-modal-status').className = nodeData.status === '运行中' ? 'text-green-400 text-sm font-medium' : 'text-red-400 text-sm font-medium';
+                    document.getElementById('node-modal-uptime').textContent = nodeData.uptime;
+                    document.getElementById('node-modal-cost').textContent = nodeData.cost;
+                    document.getElementById('node-modal-reward').textContent = nodeData.reward;
+                    document.getElementById('node-modal-location').textContent = `${nodeData.province} ${nodeData.city}`;
+                    document.getElementById('node-modal-service-count').textContent = `${nodeData.service_count} 人`;
+                    document.getElementById('node-modal-service-time').textContent = nodeData.service_time;
+                    document.getElementById('node-modal-reputation').textContent = nodeData.reputation;
+                    document.getElementById('node-modal-contact').textContent = nodeData.contact;
+                    document.getElementById('node-modal-description').textContent = nodeData.description;
+                    document.getElementById('node-modal-local').textContent = nodeData.local;
+                    document.getElementById('node-modal-foreign').textContent = nodeData.foreign;
+                    
+                    // 设置类型标签
+                    const typeElem = document.getElementById('node-modal-type');
+                    typeElem.textContent = nodeData.type + '节点';
+                    
+                    // 设置头像文字
+                    const avatar = document.getElementById('node-modal-avatar');
+                    avatar.textContent = nodeData.name.charAt(0);
+                    
+                    // 生成星级评分
+                    const ratingContainer = document.getElementById('node-modal-rating');
+                    ratingContainer.innerHTML = '';
+                    for (let i = 1; i <= 7; i++) {
+                        const star = document.createElement('i');
+                        star.className = i <= nodeData.rating ? 'fa fa-star text-yellow-400 text-sm mr-1' : 'fa fa-star-o text-yellow-400 text-sm mr-1';
+                        ratingContainer.appendChild(star);
+                    }
+                    
+                    // 显示对话框
+                    modal.classList.remove('hidden');
+                });
+            });
+        }
+
+        // 初始化广告轮播
+        function initAdCarousel() {
+            const carousel = document.querySelector('.ad-carousel');
+            const slides = document.querySelectorAll('.ad-slide');
+            const dots = document.querySelectorAll('.ad-dot');
+            let currentIndex = 0;
+            
+            function showSlide(index) {
+                carousel.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((dot, i) => {
+                    dot.style.opacity = i === index ? '1' : '0.5';
+                });
+                currentIndex = index;
+            }
+            
+            // 自动轮播
+            setInterval(() => {
+                const nextIndex = (currentIndex + 1) % slides.length;
+                showSlide(nextIndex);
+            }, 3000);
+        }
+        
+        // 绑定赚PI页面的按钮事件
+        function bindEarnPiEvents() {
+            // 订单按钮
+            document.getElementById('order-btn')?.addEventListener('click', () => {
+                showOrderModal();
+            });
+            
+            // 派币预测按钮
+            document.getElementById('prediction-btn')?.addEventListener('click', () => {
+                alert('派币预测功能即将上线，敬请期待！');
+            });
+            
+            // 快币奖金池按钮
+            document.getElementById('pool-btn')?.addEventListener('click', () => {
+                alert('当前奖金池：50,000 PI\n参与人数：12,345人\n下一轮开奖时间：2024-12-15');
+            });
+            
+            // 快币社区奖励按钮
+            document.getElementById('reward-btn')?.addEventListener('click', () => {
+                alert('社区奖励已发放！\n您获得了：10 PI\n请前往钱包查看');
+            });
+            
+            // 派币彩票按钮
+            document.getElementById('lottery-btn')?.addEventListener('click', () => {
+                if (confirm('确定要花费10 PI购买一注彩票吗？')) {
+                    const ticketNumber = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+                    alert(`购买成功！\n您的彩票号码：${ticketNumber}\n祝您中奖！`);
+                }
+            });
+            
+            // 挖矿按钮
+            document.getElementById('mining-btn')?.addEventListener('click', function() {
+                const status = document.getElementById('mining-status');
+                if (status.textContent === '运行中') {
+                    if (confirm('确定要停止挖矿吗？')) {
+                        status.textContent = '已停止';
+                        status.className = 'text-red-400 text-sm';
+                        this.textContent = '开始挖矿';
+                        alert('挖矿已停止');
+                    }
+                } else {
+                    status.textContent = '运行中';
+                    status.className = 'text-green-400 text-sm';
+                    this.textContent = '停止挖矿';
+                    alert('挖矿已开始');
+                }
+            });
+        }
+        
+        // 订单模态框
+        function showOrderModal() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/70 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-gradient-to-br from-gray-900 to-black w-5/6 max-w-md rounded-lg p-5 relative">
+                    <button class="absolute top-3 right-3 text-white/70 hover:text-white" onclick="this.closest('.fixed').remove()">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    
+                    <div class="flex justify-between items-center mb-4">
+                        <button class="order-tab active text-white text-sm font-medium" data-tab="publish">发布订单</button>
+                        <button class="order-tab text-white/50 text-sm font-medium" data-tab="receive">接取订单</button>
+                    </div>
+                    
+                    <div id="publish-order" class="order-content">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-white/70 text-xs mb-1 block">订单类型</label>
+                                <select class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white text-sm">
+                                    <option>内容创作</option>
+                                    <option>推广任务</option>
+                                    <option>问卷调查</option>
+                                    <option>其他任务</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-white/70 text-xs mb-1 block">订单标题</label>
+                                <input type="text" class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white text-sm" placeholder="请输入订单标题">
+                            </div>
+                            <div>
+                                <label class="text-white/70 text-xs mb-1 block">订单描述</label>
+                                <textarea class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white text-sm h-20" placeholder="请详细描述任务要求"></textarea>
+                            </div>
+                            <div>
+                                <label class="text-white/70 text-xs mb-1 block">奖励金额 (PI)</label>
+                                <input type="number" class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white text-sm" placeholder="请输入奖励金额">
+                            </div>
+                            <button class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm font-bold transition-colors duration-300">
+                                发布订单
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="receive-order" class="order-content hidden">
+                        <div class="space-y-3">
+                            <div class="bg-black/30 p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-white text-sm font-medium">内容创作任务</span>
+                                    <span class="text-green-400 text-xs">5 PI</span>
+                                </div>
+                                <p class="text-white/70 text-xs mb-2">创作一篇关于派币的宣传文章，要求500字以上</p>
+                                <button class="w-full bg-primary hover:bg-purple-600 text-white py-1 px-4 rounded-lg text-xs font-medium transition-colors duration-300">
+                                    立即接取
+                                </button>
+                            </div>
+                            
+                            <div class="bg-black/30 p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-white text-sm font-medium">推广任务</span>
+                                    <span class="text-green-400 text-xs">10 PI</span>
+                                </div>
+                                <p class="text-white/70 text-xs mb-2">邀请3位新用户注册并完成实名认证</p>
+                                <button class="w-full bg-primary hover:bg-purple-600 text-white py-1 px-4 rounded-lg text-xs font-medium transition-colors duration-300">
+                                    立即接取
+                                </button>
+                            </div>
+                            
+                            <div class="bg-black/30 p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-white text-sm font-medium">问卷调查</span>
+                                    <span class="text-green-400 text-xs">3 PI</span>
+                                </div>
+                                <p class="text-white/70 text-xs mb-2">完成派币使用体验调查问卷</p>
+                                <button class="w-full bg-primary hover:bg-purple-600 text-white py-1 px-4 rounded-lg text-xs font-medium transition-colors duration-300">
+                                    立即接取
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // 绑定订单模态框的标签切换事件
+            modal.querySelectorAll('.order-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    modal.querySelectorAll('.order-tab').forEach(t => {
+                        t.classList.remove('active', 'text-white');
+                        t.classList.add('text-white/50');
+                    });
+                    tab.classList.add('active', 'text-white');
+                    tab.classList.remove('text-white/50');
+                    
+                    modal.querySelectorAll('.order-content').forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    document.getElementById(tab.dataset.tab + '-order').classList.remove('hidden');
+                });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            createDataEarth();
+            setupActivityModal();
+            setupLiveModal();
+            setupCommunityModal();
+            setupNodeModal();
+        });
+
+        // 音效系统
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const soundEffects = {
+            click: () => playTone(880, 0.1),
+            success: () => playTone(660, 0.2),
+            error: () => playTone(220, 0.3),
+            notification: () => playTone([880, 1320], 0.2)
+        };
+
+        function playTone(frequency, duration) {
+            if (Array.isArray(frequency)) {
+                frequency.forEach((freq, index) => {
+                    setTimeout(() => playSingleTone(freq, duration / frequency.length), index * (duration / frequency.length * 1000));
+                });
+            } else {
+                playSingleTone(frequency, duration);
+            }
+        }
+
+        function playSingleTone(frequency, duration) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        // 为所有按钮添加音效
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('button, .function-btn, .nav-button, .node-item, .community-item, .live-item, .activity-item')) {
+                soundEffects.click();
+            }
+        });
+
+        // 绑定我的页面的按钮事件
+        function bindProfileEvents() {
+            // 身份信息按钮
+            document.getElementById('identity-btn')?.addEventListener('click', () => {
+                showIdentityModal();
+            });
+            
+            // 去中心化组织按钮
+            document.getElementById('dao-btn')?.addEventListener('click', () => {
+                showDAOModal();
+            });
+            
+            // 设置按钮
+            document.getElementById('settings-btn')?.addEventListener('click', () => {
+                showSettingsModal();
+            });
+            
+            // 仓库空间按钮
+            document.getElementById('warehouse-btn')?.addEventListener('click', () => {
+                showWarehouseModal();
+            });
+            
+            // 官方客服按钮
+            document.getElementById('support-btn')?.addEventListener('click', () => {
+                showSupportModal();
+            });
+            
+            // 关于我们按钮
+            document.getElementById('about-btn')?.addEventListener('click', () => {
+                showAboutModal();
+            });
+            
+            // 退出登录按钮
+            document.getElementById('logout-btn')?.addEventListener('click', () => {
+                if (confirm('确定要退出登录吗？')) {
+                    alert('已退出登录');
+                }
+            });
+        }
+        
+        // 身份信息模态框
+        function showIdentityModal() {
+            const modal = createModal('身份信息', `
+                <div class="space-y-4">
+                    <div class="bg-black/30 p-3 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-white text-sm font-medium">NMT股东</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full">已认证</span>
+                        </div>
+                        <p class="text-white/70 text-xs">持有NMT代币：10,000枚</p>
+                        <p class="text-white/70 text-xs">持股比例：0.5%</p>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-white text-sm font-medium">推广股东</span>
+                            <span class="bg-yellow-500/20 text-yellow-400 text-xs px-2 py-1 rounded-full">待认证</span>
+                        </div>
+                        <p class="text-white/70 text-xs">邀请人数：128人</p>
+                        <p class="text-white/70 text-xs">活跃度：85%</p>
+                    </div>
+                    
+                    <div class="bg-black/30 p-3 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-white text-sm font-medium">社区股东</span>
+                            <span class="bg-gray-500/20 text-gray-400 text-xs px-2 py-1 rounded-full">未申请</span>
+                        </div>
+                        <p class="text-white/70 text-xs">社区贡献：1,250积分</p>
+                        <p class="text-white/70 text-xs">参与活动：15次</p>
+                    </div>
+                    
+                    <button class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors duration-300">
+                        申请升级身份
+                    </button>
+                </div>
+            `);
+            document.body.appendChild(modal);
+        }
+        
+        // 去中心化组织模态框
+        function showDAOModal() {
+            const provinces = ['北京', '上海', '广东', '山东', '山西', '湖南', '四川', '浙江', '江苏', '河南'];
+            const modal = createModal('去中心化组织', `
+                <div class="space-y-3">
+                    ${provinces.map(province => `
+                        <button class="w-full bg-black/30 hover:bg-black/50 rounded-lg p-3 flex items-center justify-between transition-colors duration-300">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                                    <i class="fa fa-building text-primary text-xs"></i>
+                                </div>
+                                <span class="text-white text-sm">${province}省组织</span>
+                            </div>
+                            <button class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-1 rounded-full transition-colors duration-300">
+                                加入
+                            </button>
+                        </button>
+                    `).join('')}
+                </div>
+            `);
+            document.body.appendChild(modal);
+            
+            // 为加入按钮添加事件
+            modal.querySelectorAll('.bg-green-500').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const province = btn.closest('button').querySelector('.text-white').textContent;
+                    if (confirm(`确定要加入${province}吗？`)) {
+                        alert(`成功加入${province}！`);
+                        modal.remove();
+                    }
+                });
+            });
+        }
+        
+        // 设置模态框
+        function showSettingsModal() {
+            const modal = createModal('设置', `
+                <div class="space-y-4">
+                    <!-- 字体大小设置 -->
+                    <div>
+                        <label class="text-white/70 text-xs mb-2 block">字体大小</label>
+                        <div class="flex items-center justify-between">
+                            <span class="text-white text-xs">小</span>
+                            <input type="range" min="12" max="20" value="16" class="w-2/3" id="font-size-slider">
+                            <span class="text-white text-xs">大</span>
+                        </div>
+                        <p class="text-center text-white text-sm mt-1" id="font-size-preview">预览字体大小</p>
+                    </div>
+                    
+                    <!-- 音量大小设置 -->
+                    <div>
+                        <label class="text-white/70 text-xs mb-2 block">音量大小</label>
+                        <div class="flex items-center justify-between">
+                            <span class="text-white text-xs">0%</span>
+                            <input type="range" min="0" max="100" value="50" class="w-2/3" id="volume-slider">
+                            <span class="text-white text-xs">100%</span>
+                        </div>
+                        <p class="text-center text-white text-xs mt-1">当前音量：50%</p>
+                    </div>
+                    
+                    <!-- 装备设置 -->
+                    <div>
+                        <label class="text-white/70 text-xs mb-2 block">装备设置</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button class="bg-primary/20 border-2 border-primary text-white text-xs p-2 rounded-lg">
+                                经典装备
+                            </button>
+                            <button class="bg-black/30 hover:bg-black/50 text-white text-xs p-2 rounded-lg transition-colors duration-300">
+                                高级装备
+                            </button>
+                            <button class="bg-black/30 hover:bg-black/50 text-white text-xs p-2 rounded-lg transition-colors duration-300">
+                                专属装备
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors duration-300">
+                        保存设置
+                    </button>
+                </div>
+            `);
+            document.body.appendChild(modal);
+            
+            // 字体大小滑块事件
+            const fontSizeSlider = modal.querySelector('#font-size-slider');
+            const fontSizePreview = modal.querySelector('#font-size-preview');
+            fontSizeSlider.addEventListener('input', () => {
+                fontSizePreview.style.fontSize = fontSizeSlider.value + 'px';
+            });
+        }
+        
+        // 仓库空间模态框
+        function showWarehouseModal() {
+            const modal = createModal('仓库空间', `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <button class="bg-primary/20 border-2 border-primary text-white text-xs py-2 rounded-lg">
+                            奖励道具
+                        </button>
+                        <button class="bg-black/30 hover:bg-black/50 text-white text-xs py-2 rounded-lg transition-colors duration-300">
+                            积分
+                        </button>
+                        <button class="bg-black/30 hover:bg-black/50 text-white text-xs py-2 rounded-lg transition-colors duration-300">
+                            收藏品
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-black/30 p-3 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white text-sm font-medium">挖矿加速器</span>
+                                <span class="text-yellow-400 text-xs">x3</span>
+                            </div>
+                            <p class="text-white/70 text-xs mb-2">提升挖矿速度50%，持续24小时</p>
+                            <button class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-1 rounded-full transition-colors duration-300">
+                                使用
+                            </button>
+                        </div>
+                        
+                        <div class="bg-black/30 p-3 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white text-sm font-medium">幸运宝箱</span>
+                                <span class="text-yellow-400 text-xs">x5</span>
+                            </div>
+                            <p class="text-white/70 text-xs mb-2">随机获得PI币或稀有道具</p>
+                            <button class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-1 rounded-full transition-colors duration-300">
+                                开启
+                            </button>
+                        </div>
+                        
+                        <div class="bg-black/30 p-3 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white text-sm font-medium">社区贡献积分</span>
+                                <span class="text-blue-400 text-xs">1,250</span>
+                            </div>
+                            <p class="text-white/70 text-xs mb-2">可用于兑换各种奖励和特权</p>
+                            <button class="bg-blue-500 hover:bg-blue-600 text-white text-xs px-3 py-1 rounded-full transition-colors duration-300">
+                                兑换
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `);
+            document.body.appendChild(modal);
+        }
+        
+        // 官方客服模态框
+        function showSupportModal() {
+            const modal = createModal('官方客服', `
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-white/70 text-xs mb-2 block">问题类型</label>
+                        <select class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white text-sm">
+                            <option>账号问题</option>
+                            <option>挖矿问题</option>
+                            <option>交易问题</option>
+                            <option>节点问题</option>
+                            <option>其他问题</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="text-white/70 text-xs mb-2 block">问题描述</label>
+                        <textarea class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white text-sm h-24" placeholder="请详细描述您遇到的问题..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="text-white/70 text-xs mb-2 block">联系方式</label>
+                        <input type="text" class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white text-sm" placeholder="请留下您的联系方式">
+                    </div>
+                    
+                    <button class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors duration-300">
+                        提交问题
+                    </button>
+                    
+                    <div class="text-center">
+                        <p class="text-white/70 text-xs">客服工作时间：9:00-18:00</p>
+                        <p class="text-white/70 text-xs">预计回复时间：24小时内</p>
+                    </div>
+                </div>
+            `);
+            document.body.appendChild(modal);
+        }
+        
+        // 关于我们模态框
+        function showAboutModal() {
+            const modal = createModal('关于我们', `
+                <div class="space-y-4 text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-600 to-blue-500 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-pie-chart text-white text-4xl"></i>
+                    </div>
+                    
+                    <h3 class="text-white text-xl font-bold">PI Network</h3>
+                    <p class="text-white/70 text-sm">版本 2.5.0</p>
+                    
+                    <div class="space-y-2 text-left">
+                        <p class="text-white/70 text-xs"><span class="text-white">官方邮箱：</span>support@pi-network.com</p>
+                        <p class="text-white/70 text-xs"><span class="text-white">项目方：</span>PI Network Foundation</p>
+                        <p class="text-white/70 text-xs"><span class="text-white">官方网站：</span>https://pi-network.com</p>
+                        <p class="text-white/70 text-xs"><span class="text-white">官方群聊：</span>PI官方中文群</p>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-white/10">
+                        <p class="text-white/70 text-xs">© 2024 PI Network. All rights reserved.</p>
+                        <p class="text-white/70 text-xs">让每个人都能参与到加密货币的世界</p>
+                    </div>
+                </div>
+            `);
+            document.body.appendChild(modal);
+        }
+        
+        // 创建通用模态框
+        function createModal(title, content) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/70 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-gradient-to-br from-gray-900 to-black w-5/6 max-w-md rounded-lg p-5 relative max-h-[80vh] overflow-y-auto">
+                    <button class="absolute top-3 right-3 text-white/70 hover:text-white z-10" onclick="this.closest('.fixed').remove()">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    
+                    <h3 class="text-white text-lg font-bold mb-4 text-center">${title}</h3>
+                    
+                    ${content}
+                </div>
+            `;
+            return modal;
+        }
+
+        // 功能按钮切换
+        function switchFunction(functionName) {
+            // 移除所有按钮的active状态
+            document.querySelectorAll('.function-btn').forEach(button => {
+                button.classList.remove('active');
+                button.classList.remove('bg-primary/20');
+            });
+            
+            // 为当前点击的按钮添加active状态
+            event.currentTarget.classList.add('active');
+            event.currentTarget.classList.add('bg-primary/20');
+            
+            // 隐藏所有内容区域
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // 显示对应的内容区域
+            document.getElementById(functionName + '-content').classList.remove('hidden');
+        }
+
+        // 导航切换功能
+        function switchTab(tabName) {
+            // 移除所有按钮的active状态
+            document.querySelectorAll('.nav-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // 为当前点击的按钮添加active状态
+            event.currentTarget.classList.add('active');
+            
+            // 这里可以根据不同的tab显示不同的内容
+            console.log('切换到:', tabName);
+            
+            // 模拟页面切换效果
+            const mainContent = document.querySelector('main');
+            mainContent.style.opacity = '0';
+            setTimeout(() => {
+                // 根据不同的tab更新内容
+                if (tabName === 'home') {
+                    // 恢复首页内容
+                    mainContent.innerHTML = `
+                        <!-- 3D数据地球动画和数据显示 -->
+                        <div class="w-full rounded-lg overflow-hidden mb-3 shadow-lg bg-black/50 flex items-center h-36 relative">
+                            <!-- 数据显示区域 -->
+                            <div class="absolute left-4 top-0 bottom-0 flex flex-col justify-center space-y-2 z-10">
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full bg-yellow-400 mr-2 animate-pulse"></div>
+                                    <span class="text-white text-xs">太原: 3,140万</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full bg-yellow-400 mr-2 animate-pulse"></div>
+                                    <span class="text-white text-xs">生态: 6,000万</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></div>
+                                    <span class="text-white text-xs">节点: 1,250</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></div>
+                                    <span class="text-white text-xs">社区: 50万+</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full bg-red-400 mr-2 animate-pulse"></div>
+                                    <span class="text-white text-xs">直播: 24小时</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 地球容器 -->
+                            <div class="flex-1 flex justify-center">
+                                <div id="earth-container" class="w-32 h-32 relative">
+                                    <!-- 地球将通过JavaScript生成 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 公告栏 -->
+                        <div class="bg-black text-white py-3 px-0 rounded-lg mb-3 flex items-center w-full overflow-hidden mx-0">
+                            <i class="fa fa-bullhorn mx-3 text-primary flex-shrink-0"></i>
+                            <div class="flex-shrink-0 mr-2">
+                                <p class="text-sm font-medium">最新公告</p>
+                            </div>
+                            <div class="flex-1 overflow-hidden relative">
+                                <div class="whitespace-nowrap absolute animation-scroll">
+                                    <p class="text-sm">生态在中华区开始大面积的招募，所有的先锋参与治理</p>
+                                </div>
+                            </div>
+                            <i class="fa fa-angle-right text-primary mx-3 flex-shrink-0"></i>
+                        </div>
+
+                        <!-- 功能按钮区域 -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 mb-4">
+                            <div class="grid grid-cols-5 gap-2">
+                                <button class="function-btn active py-2 px-1 rounded-lg bg-primary/20 text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('activity')">
+                                    <i class="fa fa-calendar mb-1"></i>
+                                    <span>活动</span>
+                                </button>
+                                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('community')">
+                                    <i class="fa fa-users mb-1"></i>
+                                    <span>社区</span>
+                                </button>
+                                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('live')">
+                                    <i class="fa fa-video-camera mb-1"></i>
+                                    <span>直播</span>
+                                </button>
+                                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('node')">
+                                    <i class="fa fa-server mb-1"></i>
+                                    <span>节点</span>
+                                </button>
+                                <button class="function-btn py-2 px-1 rounded-lg text-white text-xs flex flex-col items-center justify-center" onclick="switchFunction('ecosystem')">
+                                    <i class="fa fa-leaf mb-1"></i>
+                                    <span>生态</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 动态内容区域 -->
+                        <div id="dynamic-content" class="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                            <!-- 活动内容 -->
+                            <div id="activity-content" class="content-section">
+                                <h3 class="text-white text-base font-bold mb-2">最新活动</h3>
+                                <div class="space-y-3">
+                                    <div class="bg-black/30 p-2 rounded-lg">
+                                        <p class="text-white text-sm font-medium">社区线上研讨会</p>
+                                        <p class="text-white/70 text-xs">2023-07-15 20:00</p>
+                                    </div>
+                                    <div class="bg-black/30 p-2 rounded-lg">
+                                        <p class="text-white text-sm font-medium">PI币知识竞赛</p>
+                                        <p class="text-white/70 text-xs">2023-07-20 18:00</p>
+                                    </div>
+                                    <div class="bg-black/30 p-2 rounded-lg">
+                                        <p class="text-white text-sm font-medium">全球先锋大会</p>
+                                        <p class="text-white/70 text-xs">2023-08-01 14:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 其他内容区域默认隐藏 -->
+                            <div id="community-content" class="content-section hidden">
+                                <h3 class="text-white text-base font-bold mb-2">社区动态</h3>
+                                <div class="space-y-2">
+                                    <p class="text-white/90 text-sm">• 社区成员突破100万</p>
+                                    <p class="text-white/90 text-sm">• 新增5个国家的语言支持</p>
+                                    <p class="text-white/90 text-sm">• 社区贡献者计划启动</p>
+                                </div>
+                            </div>
+                            
+                            <div id="live-content" class="content-section hidden">
+                                <h3 class="text-white text-base font-bold mb-2">直播列表</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live='{"name":"PI生态讲解","platform":"快手","nickname":"PI生态达人","gender":"男","content":"生态应用讲解","status":"直播中","id":"pi_eco_001"}'>
+                                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-400 to-orange-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+                                        <p class="text-white text-sm font-medium text-center">PI生态达人</p>
+                                        <div class="flex items-center text-xs text-white/70 mt-1">
+                                            <i class="fa fa-video-camera text-red-400 mr-1"></i>
+                                            <span>直播中</span>
+                                        </div>
+                                        <p class="text-white/70 text-xs text-center mt-1">生态应用讲解</p>
+                                        <div class="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full mt-2">
+                                            快手
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live='{"name":"PI节点教程","platform":"抖音","nickname":"节点大师","gender":"男","content":"节点部署教程","status":"已结束","id":"pi_node_002"}'>
+                                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+                                        <p class="text-white text-sm font-medium text-center">节点大师</p>
+                                        <div class="flex items-center text-xs text-white/70 mt-1">
+                                            <i class="fa fa-clock-o text-gray-400 mr-1"></i>
+                                            <span>已结束</span>
+                                        </div>
+                                        <p class="text-white/70 text-xs text-center mt-1">节点部署教程</p>
+                                        <div class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full mt-2">
+                                            抖音
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live='{"name":"PI社区动态","platform":"YouTube","nickname":"社区小助手","gender":"女","content":"社区最新动态","status":"直播中","id":"pi_community_003"}'>
+                                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 to-red-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+                                        <p class="text-white text-sm font-medium text-center">社区小助手</p>
+                                        <div class="flex items-center text-xs text-white/70 mt-1">
+                                            <i class="fa fa-video-camera text-red-400 mr-1"></i>
+                                            <span>直播中</span>
+                                        </div>
+                                        <p class="text-white/70 text-xs text-center mt-1">社区最新动态</p>
+                                        <div class="bg-red-500/20 text-red-400 text-xs px-2 py-1 rounded-full mt-2">
+                                            YouTube
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live='{"name":"PI挖矿技巧","platform":"B站","nickname":"挖矿专家","gender":"男","content":"挖矿效率提升","status":"已结束","id":"pi_mining_004"}'>
+                                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-400 to-teal-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+                                        <p class="text-white text-sm font-medium text-center">挖矿专家</p>
+                                        <div class="flex items-center text-xs text-white/70 mt-1">
+                                            <i class="fa fa-clock-o text-gray-400 mr-1"></i>
+                                            <span>已结束</span>
+                                        </div>
+                                        <p class="text-white/70 text-xs text-center mt-1">挖矿效率提升</p>
+                                        <div class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full mt-2">
+                                            B站
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live='{"name":"PI交易分析","platform":"快手","nickname":"交易分析师","gender":"男","content":"交易策略分析","status":"直播中","id":"pi_trade_005"}'>
+                                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+                                        <p class="text-white text-sm font-medium text-center">交易分析师</p>
+                                        <div class="flex items-center text-xs text-white/70 mt-1">
+                                            <i class="fa fa-video-camera text-red-400 mr-1"></i>
+                                            <span>直播中</span>
+                                        </div>
+                                        <p class="text-white/70 text-xs text-center mt-1">交易策略分析</p>
+                                        <div class="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full mt-2">
+                                            快手
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-black/30 p-3 rounded-lg flex flex-col items-center live-item" data-live='{"name":"PI新手教程","platform":"抖音","nickname":"PI小导师","gender":"女","content":"新手入门指导","status":"已结束","id":"pi_newbie_006"}'>
+                                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-white font-bold text-xl mb-2">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+                                        <p class="text-white text-sm font-medium text-center">PI小导师</p>
+                                        <div class="flex items-center text-xs text-white/70 mt-1">
+                                            <i class="fa fa-clock-o text-gray-400 mr-1"></i>
+                                            <span>已结束</span>
+                                        </div>
+                                        <p class="text-white/70 text-xs text-center mt-1">新手入门指导</p>
+                                        <div class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full mt-2">
+                                            抖音
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="node-content" class="content-section hidden">
+                                <h3 class="text-white text-base font-bold mb-2">节点状态</h3>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="bg-black/30 p-2 rounded-lg text-center">
+                                        <p class="text-white text-xl font-bold">127</p>
+                                        <p class="text-white/70 text-xs">活跃节点</p>
+                                    </div>
+                                    <div class="bg-black/30 p-2 rounded-lg text-center">
+                                        <p class="text-white text-xl font-bold">99.9%</p>
+                                        <p class="text-white/70 text-xs">在线率</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="ecosystem-content" class="content-section hidden">
+                                <h3 class="text-white text-base font-bold mb-2">生态项目</h3>
+                                <div class="space-y-2">
+                                    <div class="bg-black/30 p-2 rounded-lg flex items-center">
+                                        <i class="fa fa-shopping-cart text-primary mr-2"></i>
+                                        <p class="text-white/90 text-sm">PI商城</p>
+                                    </div>
+                                    <div class="bg-black/30 p-2 rounded-lg flex items-center">
+                                        <i class="fa fa-exchange text-primary mr-2"></i>
+                                        <p class="text-white/90 text-sm">PI交易平台</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // 重新初始化地球动画
+                    setTimeout(createDataEarth, 350);
+                } else if (tabName === 'mine') {
+                    mainContent.innerHTML = `
+                        <!-- 广告滚动栏 -->
+                        <div class="w-full mb-4 overflow-hidden rounded-lg">
+                            <div class="relative">
+                                <div class="ad-carousel flex transition-transform duration-500" style="transform: translateX(0%);">
+                                    <div class="ad-slide min-w-full">
+                                        <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/a2bd5ef05a444cb4b01927240c05b14d~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=2026031601524030E201DF607A51B764FC&rrcfp=f06b921b&x-expires=1776189182&x-signature=j%2BB534JbkWZSLrUXc2MbCOB0OTg%3D" alt="派币挖矿广告" class="w-full h-24 object-cover rounded-lg">
+                                    </div>
+                                    <div class="ad-slide min-w-full">
+                                        <div class="w-full h-24 bg-gradient-to-r from-purple-600 to-pink-500 rounded-lg flex items-center justify-center">
+                                            <div class="text-center text-white">
+                                                <p class="text-lg font-bold">新用户注册奖励</p>
+                                                <p class="text-sm">立即注册送100 PI币</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ad-slide min-w-full">
+                                        <div class="w-full h-24 bg-gradient-to-r from-blue-600 to-teal-500 rounded-lg flex items-center justify-center">
+                                            <div class="text-center text-white">
+                                                <p class="text-lg font-bold">邀请好友</p>
+                                                <p class="text-sm">每邀请一人奖励50 PI币</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 广告指示器 -->
+                                <div class="absolute bottom-2 left-0 right-0 flex justify-center space-x-1">
+                                    <span class="ad-dot w-1.5 h-1.5 rounded-full bg-white opacity-100"></span>
+                                    <span class="ad-dot w-1.5 h-1.5 rounded-full bg-white opacity-50"></span>
+                                    <span class="ad-dot w-1.5 h-1.5 rounded-full bg-white opacity-50"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 功能按钮区域 -->
+                        <div class="space-y-3 mb-4">
+                            <!-- 订单和派币预测按钮 -->
+                            <div class="flex space-x-3">
+                                <button id="order-btn" class="flex-1 bg-black/30 hover:bg-black/50 text-white py-3 px-4 rounded-lg text-sm font-medium transition-colors duration-300 flex items-center justify-center">
+                                    <i class="fa fa-shopping-cart mr-2"></i>
+                                    订单
+                                </button>
+                                <button id="prediction-btn" class="flex-1 bg-black/30 hover:bg-black/50 text-white py-3 px-4 rounded-lg text-sm font-medium transition-colors duration-300 flex items-center justify-center">
+                                    <i class="fa fa-line-chart mr-2"></i>
+                                    派币预测
+                                </button>
+                            </div>
+
+                            <!-- 快币奖金池和快币社区奖励按钮 -->
+                            <div class="flex space-x-3">
+                                <button id="pool-btn" class="flex-1 bg-black/30 hover:bg-black/50 text-white py-3 px-4 rounded-lg text-sm font-medium transition-colors duration-300 flex items-center justify-center">
+                                    <i class="fa fa-trophy mr-2"></i>
+                                    快币奖金池
+                                </button>
+                                <button id="reward-btn" class="flex-1 bg-black/30 hover:bg-black/50 text-white py-3 px-4 rounded-lg text-sm font-medium transition-colors duration-300 flex items-center justify-center">
+                                    <i class="fa fa-gift mr-2"></i>
+                                    快币社区奖励
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 派币彩票区域 -->
+                        <div class="bg-black/30 p-4 rounded-lg mb-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-white text-lg font-bold">派币彩票</h3>
+                                <span class="text-primary text-sm">赢大奖</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white/70 text-sm">本期奖池</span>
+                                    <span class="text-yellow-400 text-lg font-bold">10,000 PI</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white/70 text-sm">参与人数</span>
+                                    <span class="text-white text-sm">1,234 人</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white/70 text-sm">开奖时间</span>
+                                    <span class="text-white text-sm">2024-12-31 23:59</span>
+                                </div>
+                                <button id="lottery-btn" class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white py-2 px-4 rounded-lg text-sm font-bold transition-colors duration-300">
+                                    立即参与 (10 PI/注)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 挖矿状态区域 -->
+                        <div class="bg-black/30 p-4 rounded-lg">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-white text-lg font-bold">挖矿状态</h3>
+                                <span id="mining-status" class="text-green-400 text-sm">运行中</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white/70 text-sm">当前算力</span>
+                                    <span class="text-white text-sm">123.45 H/s</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white/70 text-sm">今日收益</span>
+                                    <span class="text-green-400 text-sm font-medium">2.5 PI</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white/70 text-sm">累计收益</span>
+                                    <span class="text-white text-sm font-medium">125.8 PI</span>
+                                </div>
+                                <button id="mining-btn" class="w-full bg-primary hover:bg-purple-600 text-white py-2 px-4 rounded-lg text-sm font-bold transition-colors duration-300">
+                                    停止挖矿
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    // 初始化广告轮播
+                    initAdCarousel();
+                    
+                    // 绑定赚PI页面的按钮事件
+                    bindEarnPiEvents();
+                } else if (tabName === 'game') {
+                    mainContent.innerHTML = `
+                        <div class="flex flex-col items-center justify-center h-full">
+                            <i class="fa fa-gamepad text-5xl text-primary mb-4"></i>
+                            <h2 class="text-white text-2xl font-bold mb-2">全民游戏</h2>
+                            <p class="text-white/70 text-center">参与游戏，赢取更多奖励</p>
+                        </div>
+                    `;
+                } else if (tabName === 'wallet') {
+                    mainContent.innerHTML = `
+                        <!-- PI余额卡片 -->
+                        <div class="bg-gradient-to-br from-purple-600 to-blue-500 rounded-lg p-4 mb-4 relative overflow-hidden">
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="text-white text-sm font-medium">PI 余额</h3>
+                                    <i class="fa fa-eye text-white/70"></i>
+                                </div>
+                                <p class="text-white text-3xl font-bold mb-1">30,000,000</p>
+                                <p class="text-white/70 text-xs">≈ ¥15,000,000.00</p>
+                            </div>
+                            <div class="absolute right-0 bottom-0 opacity-10">
+                                <i class="fa fa-btc text-9xl text-white"></i>
+                            </div>
+                        </div>
+
+                        <!-- 主要功能按钮 -->
+                        <div class="grid grid-cols-4 gap-3 mb-4">
+                            <button class="flex flex-col items-center justify-center bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-colors duration-300">
+                                <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center mb-1">
+                                    <i class="fa fa-plus text-green-400"></i>
+                                </div>
+                                <span class="text-white text-xs">充值</span>
+                            </button>
+                            <button class="flex flex-col items-center justify-center bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-colors duration-300">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center mb-1">
+                                    <i class="fa fa-exchange text-blue-400"></i>
+                                </div>
+                                <span class="text-white text-xs">转账</span>
+                            </button>
+                            <button class="flex flex-col items-center justify-center bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-colors duration-300">
+                                <div class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center mb-1">
+                                    <i class="fa fa-users text-yellow-400"></i>
+                                </div>
+                                <span class="text-white text-xs">互转</span>
+                            </button>
+                            <button class="flex flex-col items-center justify-center bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-colors duration-300">
+                                <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center mb-1">
+                                    <i class="fa fa-list text-purple-400"></i>
+                                </div>
+                                <span class="text-white text-xs">交易明细</span>
+                            </button>
+                        </div>
+
+                        <!-- 高级功能卡片 -->
+                        <div class="space-y-3 mb-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-all duration-300 card-hover">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-white text-sm font-medium">质押分析</h4>
+                                        <i class="fa fa-chart-pie text-primary"></i>
+                                    </div>
+                                    <p class="text-white/70 text-xs mb-2">当前质押：1,000,000 PI</p>
+                                    <p class="text-green-400 text-xs">年化收益：5.2%</p>
+                                </button>
+                                <button class="bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-all duration-300 card-hover">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-white text-sm font-medium">流动性挖矿</h4>
+                                        <i class="fa fa-tint text-blue-400"></i>
+                                    </div>
+                                    <p class="text-white/70 text-xs mb-2">已提供：500,000 PI</p>
+                                    <p class="text-green-400 text-xs">日收益：1,250 PI</p>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-all duration-300 card-hover">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-white text-sm font-medium">预资金池</h4>
+                                        <i class="fa fa-pool text-cyan-400"></i>
+                                    </div>
+                                    <p class="text-white/70 text-xs mb-2">池总量：100,000,000 PI</p>
+                                    <p class="text-blue-400 text-xs">参与率：85%</p>
+                                </button>
+                                <button class="bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-all duration-300 card-hover">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-white text-sm font-medium">DAO奖励</h4>
+                                        <i class="fa fa-landmark text-yellow-400"></i>
+                                    </div>
+                                    <p class="text-white/70 text-xs mb-2">已获得：50,000 PI</p>
+                                    <p class="text-yellow-400 text-xs">排名：Top 10</p>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-all duration-300 card-hover">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-white text-sm font-medium">社区奖励</h4>
+                                        <i class="fa fa-gift text-pink-400"></i>
+                                    </div>
+                                    <p class="text-white/70 text-xs mb-2">待领取：10,000 PI</p>
+                                    <p class="text-pink-400 text-xs">今日可领</p>
+                                </button>
+                                <button class="bg-black/30 hover:bg-black/50 rounded-lg p-3 transition-all duration-300 card-hover">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-white text-sm font-medium">PI奖励</h4>
+                                        <i class="fa fa-award text-orange-400"></i>
+                                    </div>
+                                    <p class="text-white/70 text-xs mb-2">活动奖励：5,000 PI</p>
+                                    <p class="text-orange-400 text-xs">已发放</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 最近交易 -->
+                        <div class="bg-black/30 rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-white text-sm font-bold">最近交易</h3>
+                                <button class="text-primary text-xs">查看全部</button>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center mr-2">
+                                            <i class="fa fa-arrow-down text-green-400 text-xs"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-white text-xs font-medium">挖矿收益</p>
+                                            <p class="text-white/50 text-xs">今天 10:30</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-green-400 text-sm font-medium">+250 PI</p>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center mr-2">
+                                            <i class="fa fa-arrow-up text-red-400 text-xs"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-white text-xs font-medium">转账给张三</p>
+                                            <p class="text-white/50 text-xs">昨天 15:45</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-red-400 text-sm font-medium">-1,000 PI</p>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center mr-2">
+                                            <i class="fa fa-exchange text-yellow-400 text-xs"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-white text-xs font-medium">兑换USDT</p>
+                                            <p class="text-white/50 text-xs">2024-12-10</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-yellow-400 text-sm font-medium">-5,000 PI</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (tabName === 'profile') {
+                    mainContent.innerHTML = `
+                        <!-- 个人信息区域 -->
+                        <div class="bg-gradient-to-br from-purple-600 to-blue-500 rounded-lg p-4 mb-4">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mr-4">
+                                    <i class="fa fa-user text-primary text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-1">
+                                        <h3 class="text-white text-lg font-bold">太友9527</h3>
+                                        <span class="ml-2 bg-yellow-500 text-white text-xs px-2 py-0.5 rounded-full">VIP</span>
+                                    </div>
+                                    <p class="text-white/70 text-xs">ID: abc3159</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-green-400 border border-white"></div>
+                                            <div class="w-5 h-5 rounded-full bg-blue-400 border border-white"></div>
+                                            <div class="w-5 h-5 rounded-full bg-yellow-400 border border-white"></div>
+                                            <div class="w-5 h-5 rounded-full bg-purple-400 border border-white flex items-center justify-center text-[8px] text-white">+5</div>
+                                        </div>
+                                        <span class="text-white/70 text-xs ml-2">6个好友在线</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 数据统计 -->
+                        <div class="grid grid-cols-4 gap-3 mb-4">
+                            <div class="text-center">
+                                <p class="text-white text-lg font-bold">125</p>
+                                <p class="text-white/70 text-xs">算力</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-white text-lg font-bold">30M</p>
+                                <p class="text-white/70 text-xs">PI币</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-white text-lg font-bold">128</p>
+                                <p class="text-white/70 text-xs">节点</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-white text-lg font-bold">45</p>
+                                <p class="text-white/70 text-xs">社区</p>
+                            </div>
+                        </div>
+
+                        <!-- 功能菜单 -->
+                        <div class="space-y-3 mb-4">
+                            <!-- 身份信息 -->
+                            <button id="identity-btn" class="w-full bg-black/30 hover:bg-black/50 rounded-lg p-4 flex items-center justify-between transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center mr-3">
+                                        <i class="fa fa-id-card text-blue-400"></i>
+                                    </div>
+                                    <span class="text-white text-sm">身份信息</span>
+                                </div>
+                                <i class="fa fa-chevron-right text-white/50"></i>
+                            </button>
+
+                            <!-- 去中心化组织 -->
+                            <button id="dao-btn" class="w-full bg-black/30 hover:bg-black/50 rounded-lg p-4 flex items-center justify-between transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center mr-3">
+                                        <i class="fa fa-landmark text-green-400"></i>
+                                    </div>
+                                    <span class="text-white text-sm">去中心化组织</span>
+                                </div>
+                                <i class="fa fa-chevron-right text-white/50"></i>
+                            </button>
+
+                            <!-- 设置 -->
+                            <button id="settings-btn" class="w-full bg-black/30 hover:bg-black/50 rounded-lg p-4 flex items-center justify-between transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center mr-3">
+                                        <i class="fa fa-cog text-yellow-400"></i>
+                                    </div>
+                                    <span class="text-white text-sm">设置</span>
+                                </div>
+                                <i class="fa fa-chevron-right text-white/50"></i>
+                            </button>
+
+                            <!-- 仓库空间 -->
+                            <button id="warehouse-btn" class="w-full bg-black/30 hover:bg-black/50 rounded-lg p-4 flex items-center justify-between transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center mr-3">
+                                        <i class="fa fa-cube text-purple-400"></i>
+                                    </div>
+                                    <span class="text-white text-sm">仓库空间</span>
+                                </div>
+                                <i class="fa fa-chevron-right text-white/50"></i>
+                            </button>
+
+                            <!-- 官方客服 -->
+                            <button id="support-btn" class="w-full bg-black/30 hover:bg-black/50 rounded-lg p-4 flex items-center justify-between transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center mr-3">
+                                        <i class="fa fa-headphones text-pink-400"></i>
+                                    </div>
+                                    <span class="text-white text-sm">官方客服</span>
+                                </div>
+                                <i class="fa fa-chevron-right text-white/50"></i>
+                            </button>
+
+                            <!-- 关于我们 -->
+                            <button id="about-btn" class="w-full bg-black/30 hover:bg-black/50 rounded-lg p-4 flex items-center justify-between transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-teal-500/20 flex items-center justify-center mr-3">
+                                        <i class="fa fa-info-circle text-teal-400"></i>
+                                    </div>
+                                    <span class="text-white text-sm">关于我们</span>
+                                </div>
+                                <i class="fa fa-chevron-right text-white/50"></i>
+                            </button>
+                        </div>
+
+                        <!-- 退出登录 -->
+                        <button id="logout-btn" class="w-full bg-red-500/20 hover:bg-red-500/30 text-red-400 py-3 rounded-lg text-sm font-medium transition-colors duration-300">
+                            退出登录
+                        </button>
+                    `;
+
+                    // 绑定我的页面的按钮事件
+                    bindProfileEvents();
+                }
+                
+                mainContent.style.opacity = '1';
+            }, 300);
+        }
+    </script>
+
+</body></html>
